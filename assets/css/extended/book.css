@@ -188,66 +188,39 @@ summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 .home-portrait { display: block; width: 176px; height: auto; border-radius: 3px; margin: 0 0 18px; }
 @media (max-width: 600px) { .home-portrait { width: 136px; float: right; margin: 0 0 16px 20px; } }
 
-/* An opening page above a vertical list of writing. */
-.home-main:has(.book-opening) { max-width: 960px; }
+/* Homepage proportions: 720px of content plus 24px side padding. */
+.home-main:has(.book-opening) { max-width: 768px; padding-top: 24px; }
+body:has(.home-main) .nav { max-width: 768px; }
+body:has(.home-main) .logo a { font-size: 24px; }
+body:has(.home-main) #menu { font-size: 16px; gap: 20px; }
 .book-opening { display: block; }
 .book-opening .home-margin { border: none; padding: 0; }
-.book-opening .home-info { display: grid; grid-template-columns: minmax(0,1fr) 156px; column-gap: 38px; margin: 8px 0 30px; }
-.book-opening .home-portrait { grid-column: 2; grid-row: 1 / 4; width: 156px; margin: 8px 0 0; float: none; }
-.book-opening .home-info .entry-header { grid-column: 1; grid-row: 1; }
-.book-opening .home-info .entry-header h1 { font-size: 48px; }
-.book-opening .home-info .entry-content { grid-column: 1; grid-row: 2; font-size: 20px; line-height: 1.5; margin: 12px 0; }
+.book-opening .home-info { display: grid; grid-template-columns: minmax(0,1fr) 160px; column-gap: 28px; margin: 4px 0 24px; }
+.book-opening .home-info .entry-header { grid-column: 1 / -1; grid-row: 1; }
+.book-opening .home-info .entry-header h1 { font-size: 36px; letter-spacing: -.8px; }
+.book-opening .home-info .entry-content { grid-column: 1; grid-row: 2; font-size: 18px; line-height: 1.5; margin: 10px 0; text-align: justify; hyphens: auto; }
+.book-opening .home-portrait { grid-column: 2; grid-row: 2; width: 160px; margin: 10px 0; float: none; align-self: center; }
 .book-opening .home-info .entry-footer { grid-column: 1; grid-row: 3; }
-.book-opening .writing-desk { display: block; border-top: 3px double var(--border); padding-top: 16px; }
-.book-opening .contents-heading { margin-bottom: 4px; }
-.home-writing-list .shelf-entry { padding: 18px 0; }
-.home-writing-list .shelf-entry h2 { font-size: 28px; line-height: 1.2; margin-bottom: 8px; }
-.book-opening .shelf-thumbnail { width: 88px; height: 66px; }
+.book-opening .social-icons { gap: 16px; }
+.book-opening .social-icons a svg { width: 18px; height: 18px; }
+.book-opening .writing-desk { display: block; border-top: 3px double var(--border); padding-top: 12px; }
+.book-opening .contents-heading { margin-bottom: 2px; }
+.book-opening .contents-heading a, .book-opening .read-essay { font-size: 16px; }
+.home-writing-list .shelf-entry { padding: 14px 0; }
+.home-writing-list .shelf-entry h2 { font-size: 23px; line-height: 1.25; margin-bottom: 6px; }
+.home-writing-list .shelf-entry .entry-footer { font-size: 13px; }
+.book-opening .shelf-thumbnail { width: 72px; height: 54px; margin-bottom: 0; }
 @media (max-width: 600px) {
- .book-opening .home-info { grid-template-columns: minmax(0,1fr) 100px; gap: 0 18px; margin-bottom: 24px; }
- .book-opening .home-portrait { width: 100px; grid-row: 1; margin: 0; }
- .book-opening .home-info .entry-header { align-self: center; }
- .book-opening .home-info .entry-header h1 { font-size: 42px; }
- .book-opening .home-info .entry-content { grid-column: 1 / -1; font-size: 19px; }
- .book-opening .home-info .entry-footer { grid-column: 1 / -1; }
- .book-opening .writing-desk { margin-top: 0; }
- .home-writing-list .shelf-entry h2 { font-size: 25px; }
- .book-opening .shelf-thumbnail { width: 72px; height: 54px; }
-}
-
-/* Align the portrait with the prose rather than the greeting. */
-.book-opening .home-info { grid-template-columns: minmax(0,1fr) 200px; column-gap: 32px; }
-.book-opening .home-info .entry-header { grid-column: 1 / -1; }
-.book-opening .home-portrait { grid-column: 2; grid-row: 2; width: 200px; margin: 12px 0; align-self: center; }
-@media (max-width: 600px) {
- .book-opening .home-info { grid-template-columns: minmax(0,1fr) 112px; gap: 0 18px; }
- .book-opening .home-info .entry-header { grid-column: 1; }
- .book-opening .home-portrait { grid-column: 2; grid-row: 1; width: 112px; margin: 0; }
- .book-opening .home-info .entry-content { grid-column: 1 / -1; }
-}
-
-.book-opening .home-info { grid-template-columns: 200px minmax(0,1fr); }
-.book-opening .home-portrait { grid-column: 1; }
-.book-opening .home-info .entry-content { grid-column: 2; text-align: justify; hyphens: auto; }
-.book-opening .home-info .entry-footer { grid-column: 2; }
-@media (max-width: 600px) {
- .book-opening .home-info { grid-template-columns: 112px minmax(0,1fr); }
- .book-opening .home-info .entry-header { grid-column: 2; }
- .book-opening .home-portrait { grid-column: 1; grid-row: 1; }
+ .home-main:has(.book-opening) { padding-top: 20px; }
+ .book-opening .home-info { grid-template-columns: minmax(0,1fr) 96px; gap: 0 18px; margin-bottom: 20px; }
+ .book-opening .home-info .entry-header { grid-column: 1; align-self: center; }
+ .book-opening .home-info .entry-header h1 { font-size: 34px; }
+ .book-opening .home-portrait { width: 96px; grid-row: 1; margin: 0; }
  .book-opening .home-info .entry-content { grid-column: 1 / -1; text-align: left; }
  .book-opening .home-info .entry-footer { grid-column: 1 / -1; }
-}
-
-.book-opening .home-info { grid-template-columns: minmax(0,1fr) 200px; }
-.book-opening .home-portrait { grid-column: 2; }
-.book-opening .home-info .entry-content,
-.book-opening .home-info .entry-footer { grid-column: 1; }
-@media (max-width: 600px) {
- .book-opening .home-info { grid-template-columns: minmax(0,1fr) 112px; }
- .book-opening .home-info .entry-header { grid-column: 1; }
- .book-opening .home-portrait { grid-column: 2; }
- .book-opening .home-info .entry-content,
- .book-opening .home-info .entry-footer { grid-column: 1 / -1; }
+ .book-opening .writing-desk { margin-top: 0; }
+ .home-writing-list .shelf-entry h2 { font-size: 22px; }
+ .book-opening .shelf-thumbnail { width: 64px; height: 48px; }
 }
 
 /* Keep wide display equations scrollable inside the reading column. */
@@ -263,11 +236,6 @@ summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 .post-content mjx-container[display="true"]:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
-}
-
-.home-margin .home-info .entry-content {
-  text-align: justify;
-  hyphens: auto;
 }
 
 .post-disclosure { margin: 20px 0; padding: 12px 16px; border: 1px solid var(--border); border-radius: 3px; }
