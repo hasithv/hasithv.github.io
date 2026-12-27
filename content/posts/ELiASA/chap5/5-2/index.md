@@ -1,4 +1,6 @@
 +++
+notebook = "Applied Stochastic Analysis"
+
 tags = ["stochastics", "probability","lecture"]
 title = '5.2 - Filtration and Stopping Time'
 author = "Hasith Vattikuti"

@@ -1,36 +1,100 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
-  <channel>
-    <title>Diffusion on HasithAlted</title>
-    <link>http://localhost:1313/tags/diffusion/</link>
-    <description>Recent content in Diffusion on HasithAlted</description>
-    <generator>Hugo -- 0.152.2</generator>
-    <language>en-us</language>
-    <lastBuildDate>Tue, 23 Dec 2025 08:45:16 +0530</lastBuildDate>
-    <atom:link href="http://localhost:1313/tags/diffusion/index.xml" rel="self" type="application/rss+xml" />
-    <item>
-      <title>Lec4</title>
-      <link>http://localhost:1313/posts/flowdiffusion/lec4/</link>
-      <pubDate>Tue, 23 Dec 2025 08:45:16 +0530</pubDate>
-      <guid>http://localhost:1313/posts/flowdiffusion/lec4/</guid>
-      <description>&lt;p&gt;In &lt;a href=&#34;http://localhost:1313/posts/flowdiffusion/lec3/&#34;&gt;Lecture 3&lt;/a&gt;, we were able to develop training schemes to have a model generate samples from the data distribution. However, this is not too useful. Instead, we want to be able to condition the generation on some context, such as a class label.&lt;/p&gt;
-&lt;p&gt;On the MNIST dataset, this would be like asking a model to generate an image of a specific digit, say 3, as opposed to just sampling anything from MNIST.&lt;/p&gt;</description>
-      <content:encoded><![CDATA[<p>In <a href="/posts/flowdiffusion/lec3/">Lecture 3</a>, we were able to develop training schemes to have a model generate samples from the data distribution. However, this is not too useful. Instead, we want to be able to condition the generation on some context, such as a class label.</p>
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel><title>Diffusion on HasithAlted</title><link>https://hasithv.github.io/tags/diffusion/</link><description>Recent content in Diffusion on HasithAlted</description><generator>Hugo -- 0.147.0</generator><language>en-us</language><lastBuildDate>Tue, 23 Dec 2025 08:45:16 +0530</lastBuildDate><atom:link href="https://hasithv.github.io/tags/diffusion/index.xml" rel="self" type="application/rss+xml"/><item><title>Lecture 4 - Guided Diffusion Models</title><link>https://hasithv.github.io/posts/flowdiffusion/lec4/</link><pubDate>Tue, 23 Dec 2025 08:45:16 +0530</pubDate><guid>https://hasithv.github.io/posts/flowdiffusion/lec4/</guid><description>&lt;p>In &lt;a href="https://hasithv.github.io/posts/flowdiffusion/lec3/">Lecture 3&lt;/a>, we were able to develop training schemes to have a model generate samples from the data distribution. However, this is not too useful. Instead, we want to be able to condition the generation on some context, such as a class label.&lt;/p>
+&lt;p>On the MNIST dataset, this would be like asking a model to generate an image of a specific digit, say 3, as opposed to just sampling anything from MNIST.&lt;/p></description><content:encoded><![CDATA[<p>In <a href="/posts/flowdiffusion/lec3/">Lecture 3</a>, we were able to develop training schemes to have a model generate samples from the data distribution. However, this is not too useful. Instead, we want to be able to condition the generation on some context, such as a class label.</p>
 <p>On the MNIST dataset, this would be like asking a model to generate an image of a specific digit, say 3, as opposed to just sampling anything from MNIST.</p>
 <p>Our new problem is now to learn a guided diffusion model
 </p>
-$$u^\theta_t: \mathbb{R}^d \times \mathcal{y}$$]]></content:encoded>
-    </item>
-    <item>
-      <title>Lecture 3 - Flow Matching and Score Matching</title>
-      <link>http://localhost:1313/posts/flowdiffusion/lec3/</link>
-      <pubDate>Mon, 22 Dec 2025 05:52:20 +0530</pubDate>
-      <guid>http://localhost:1313/posts/flowdiffusion/lec3/</guid>
-      <description>&lt;p&gt;From &lt;a href=&#34;http://localhost:1313/posts/flowdiffusion/lec2/&#34;&gt;Lecture 2&lt;/a&gt;, we constructed $u_t^\text{target}(x)$ and $\nabla \log p_t(x)$. So, we can try to train a model to learn them for in the ODE and SDE cases, respectively.&lt;/p&gt;
-&lt;h2 id=&#34;flow-matching&#34;&gt;Flow Matching&lt;/h2&gt;
-&lt;p&gt;To begin with, we will consider the case of ODEs, where we need to learn the flow. A natural choice is the MSE loss with respect to the target marginal vector field. We will denote this as the flow matching loss:
-&lt;/p&gt;</description>
-      <content:encoded><![CDATA[<p>From <a href="/posts/flowdiffusion/lec2/">Lecture 2</a>, we constructed $u_t^\text{target}(x)$ and $\nabla \log p_t(x)$. So, we can try to train a model to learn them for in the ODE and SDE cases, respectively.</p>
+$$u^\theta_t: \mathbb{R}^d \times \mathcal{Y} \times [0,1] \to \mathbb{R}^d, \quad (x,y,t) \mapsto u_t^\theta(x|y)$$<p>
+for the SDE
+</p>
+$$X_0 \sim p_{init}$$<p>
+</p>
+$$\text{d}X_t = u_t^\theta(X_t | y) \text{d}t + \sigma_t \text{d}W_t,$$<p>
+where $y \in \mathcal{Y}$ is the context variable, and $\sigma_t = 0$ gives us a special case of a guided flow model.</p>
+<h2 id="flow-model-guidance">Flow Model Guidance</h2>
+<p>To guide flow models, we can expand upon the conditional flow matching objective in a very natural way:
+</p>
+$$
+\mathcal{L}_{CFM}^\text{guided}(\theta) = \underset{(z,y)\sim p_{data}(z,y), t \sim U, x \sim p_t(\cdot | z)}{\mathbb{E}} \left[ 
+    \| u_t^\theta(x | y) - u_t^\text{target}(x | z) \|^2
+\right].
+$$<p>
+While this does allow us to generate samples from $p_{data}(\cdot | y)$ in theory, empirically, it has been found to generate images that don&rsquo;t match $y$ very well. A simple way to overcome this issue is to artifically increase the effect of guidance, which is incorporated in a technique called classifier-free guidance.</p>
+<h3 id="classifier-free-guidance">Classifier-Free Guidance</h3>
+<p>To illustrate classifier-free guidance, we will consider Gaussian probability paths, in which
+</p>
+$$u_t^\text{target} = a_t x + b_t \nabla \log p_t(x | y)$$<p>
+according to <a href="/posts/flowdiffusion/lec3/">proposition 1</a>, where
+</p>
+$$(a_t, b_t) = \left( \frac{\dot{\alpha}_t}{\alpha_t}, \frac{\dot{\alpha}_t \beta_t^2 - \dot{\beta}_t \beta_t \alpha_t}{\alpha_t} \right).$$<p>Now, note that (by Bayes&rsquo; rule) we can decompose the score function as
+</p>
+$$
+\nabla \log p_t(x | y) = \nabla \log p_t(x) + \nabla \log p_t(y | x), \qquad (67)
+$$<p>
+since $\nabla_x \log p_t(y) = 0$. This allows us to rewrite the target vector field as
+</p>
+$$
+u_t^\text{target}(x | y) = u_t^\text{target}(x) + b_t \nabla \log p_t(y | x),
+$$<p>
+and we can artificially scale the effect of guidance by introducing a guidance $w \geq 1$:
+</p>
+$$
+\tilde{u}_t^\text{target}(x | y) = u_t^\text{target}(x) + w b_t \nabla \log p_t(y | x).
+$$<p>We can make the form of $\tilde{u}_t^\text{target}$ more intuitive by re-using Equation (67):
+</p>
+$$
+\begin{align*}
+\tilde{u}_t^\text{target}(x) &= u_t^\text{target}(x) + w b_t \nabla \log p_t(y | x) \\
+&= u_t^\text{target}(x) + w b_t \left( \nabla \log p_t(x | y) - \nabla \log p_t(x) \right) \\
+&= u_t^\text{target}(x) - (w a_t x + w b_t \nabla \log p_t(x)) + (w a_t x + w b_t \nabla \log p_t(x | y)) \\
+&= (1 - w) u_t^\text{target}(x) + w u_t^\text{target}(x | y). 
+\end{align*}
+$$<p>With this new formulation, we can see that $\tilde{u}_t^\text{target}$ is just a linear combination of the unguided and guided vector fields. And, now, when we say unguided vector field, we really mean
+</p>
+$$u_t^\text{target}(x) = u_t^\text{target}(x | y = \varnothing),$$<p>
+so that we don&rsquo;t need to learn two networks separately. When we account for the possibility of not conditioning on $y$, we rewrite the conditional flow matching loss as
+</p>
+$$
+\mathcal{L}_{CFM}^\text{CFG}(\theta) = \mathbb{E}_\square \left[ 
+    \| u_t^\theta(x | \tilde{y}) - u_t^\text{target}(x | z) \|^2
+\right],
+$$<p>
+</p>
+$$ \square =  (z,y)\sim p_{data}(z,y), t \sim U, x \sim p_t(\cdot | z), \text{ replace } y \text{ with } \varnothing \text{ with probability } \eta.$$<p>And then we sample by doing
+</p>
+$$ X_0 \sim p_{init}(x) $$<p>
+</p>
+$$ \text{d}X_t = \tilde{u}_t^\theta(X_t | y) \text{d}t. $$<h2 id="guidance-for-diffusion-models">Guidance for Diffusion Models</h2>
+<p>Similar to flow models, we can define a guided score matching loss as
+</p>
+$$
+\mathcal{L}_{SM}^\text{guided}(\theta) = \underset{(z,y), t, x}{\mathbb{E}} \left[ 
+    \| s_t^\theta(x | y) - \nabla \log p_t(x | z) \|^2
+\right].
+$$<p>
+And we derive the classifier-free guidance score function in a similar way as well using Equation (67):
+</p>
+$$
+\begin{align*}
+\tilde{s}_t^\text{target}(x | y) &= \nabla \log p_t(x) + w \nabla \log p_t(y | x) \\
+&= \nabla \log p_t(x) + w \left( \nabla \log p_t(x | y) - \nabla \log p_t(x) \right) \\
+&= (1 - w) \nabla \log p_t(x) + w \nabla \log p_t(x | y).
+\end{align*}
+$$<p>Which gives us the CFG-compatible objective
+</p>
+$$
+\mathcal{L}_{SM}^\text{CFG}(\theta) = \mathbb{E}_\square \left[ 
+    \| s_t^\theta(x | y) - \nabla \log p_t(x | z) \|^2
+\right],
+$$<p>
+</p>
+$$ \square =  (z,y)\sim p_{data}(z,y), t \sim U, x \sim p_t(\cdot | z), \text{ replace } y \text{ with } \varnothing \text{ with probability } \eta.$$<p>And we generate $X_1$ by simulating the SDE
+</p>
+$$ X_0 \sim p_{init}(x) $$<p>
+</p>
+$$ \text{d}X_t = \left[ \tilde{u}_t^\theta (x_t | y) + \frac{\sigma_t^2}{2} \tilde{s}_t^\theta(x_t | y) \right] \text{d}t + \sigma_t \text{d}W_t. $$]]></content:encoded></item><item><title>Lecture 3 - Flow Matching and Score Matching</title><link>https://hasithv.github.io/posts/flowdiffusion/lec3/</link><pubDate>Mon, 22 Dec 2025 05:52:20 +0530</pubDate><guid>https://hasithv.github.io/posts/flowdiffusion/lec3/</guid><description>&lt;p>From &lt;a href="https://hasithv.github.io/posts/flowdiffusion/lec2/">Lecture 2&lt;/a>, we constructed $u_t^\text{target}(x)$ and $\nabla \log p_t(x)$. So, we can try to train a model to learn them for in the ODE and SDE cases, respectively.&lt;/p>
+&lt;h2 id="flow-matching">Flow Matching&lt;/h2>
+&lt;p>To begin with, we will consider the case of ODEs, where we need to learn the flow. A natural choice is the MSE loss with respect to the target marginal vector field. We will denote this as the flow matching loss:
+&lt;/p></description><content:encoded><![CDATA[<p>From <a href="/posts/flowdiffusion/lec2/">Lecture 2</a>, we constructed $u_t^\text{target}(x)$ and $\nabla \log p_t(x)$. So, we can try to train a model to learn them for in the ODE and SDE cases, respectively.</p>
 <h2 id="flow-matching">Flow Matching</h2>
 <p>To begin with, we will consider the case of ODEs, where we need to learn the flow. A natural choice is the MSE loss with respect to the target marginal vector field. We will denote this as the flow matching loss:
 </p>
@@ -171,16 +235,8 @@ s_t^\theta(x) &= \frac{\alpha_t u_t^\theta(x) - \dot{\alpha}_t x }{\beta_t^2 \do
 $$<p>
 (for the expression for $s_t^\theta(x)$, we assume that $\beta_t^2 \dot{\alpha}_t - \alpha_t \dot{\beta}_t \beta_t \neq 0$).</p>
 <p>Thus, for Gaussian probability paths, we can train either a flow model or a score model and convert between the two using the above conversion formulas.</p>
-]]></content:encoded>
-    </item>
-    <item>
-      <title>Hacking Nano-GPT into a Diffusion LLM</title>
-      <link>http://localhost:1313/posts/25-09-29-nanodiffgpt/</link>
-      <pubDate>Mon, 29 Sep 2025 19:45:01 -0500</pubDate>
-      <guid>http://localhost:1313/posts/25-09-29-nanodiffgpt/</guid>
-      <description>&lt;p&gt;&lt;strong&gt;Note:&lt;/strong&gt; Here, I hacked together a diffusion llm implementation on nanoGPT. All the code can be found in this &lt;a href=&#34;https://github.com/hasithv/nanoDiffGPT&#34;&gt;github repo&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;I&amp;rsquo;ve been really interested in &lt;a href=&#34;http://localhost:1313/posts/flowdiffusion/flowdiff/&#34;&gt;diffusion models&lt;/a&gt; lately, and a really interesting application of them is in language modeling. Specifically, I am talking about diffusion LLMs, where an LM iteratively refines a text output. For example, the &lt;a href=&#34;https://arxiv.org/abs/2502.09992&#34;&gt;LLaDa&lt;/a&gt; paper outlines a method to start from a fixed number of masked tokens and refine that window to produce a coherent output. The advantage with this is that it is able to parallelize a large number of tokens all at once, whereas autoregressive LMs can really only produce one token at a time (when not batching, as in most inferece applications).&lt;/p&gt;</description>
-      <content:encoded><![CDATA[<p><strong>Note:</strong> Here, I hacked together a diffusion llm implementation on nanoGPT. All the code can be found in this <a href="https://github.com/hasithv/nanoDiffGPT">github repo</a></p>
+]]></content:encoded></item><item><title>Hacking Nano-GPT into a Diffusion LLM</title><link>https://hasithv.github.io/posts/25-09-29-nanodiffgpt/</link><pubDate>Mon, 29 Sep 2025 19:45:01 -0500</pubDate><guid>https://hasithv.github.io/posts/25-09-29-nanodiffgpt/</guid><description>&lt;p>&lt;strong>Note:&lt;/strong> Here, I hacked together a diffusion llm implementation on nanoGPT. All the code can be found in this &lt;a href="https://github.com/hasithv/nanoDiffGPT">github repo&lt;/a>&lt;/p>
+&lt;p>I&amp;rsquo;ve been really interested in &lt;a href="https://hasithv.github.io/posts/flowdiffusion/flowdiff/">diffusion models&lt;/a> lately, and a really interesting application of them is in language modeling. Specifically, I am talking about diffusion LLMs, where an LM iteratively refines a text output. For example, the &lt;a href="https://arxiv.org/abs/2502.09992">LLaDa&lt;/a> paper outlines a method to start from a fixed number of masked tokens and refine that window to produce a coherent output. The advantage with this is that it is able to parallelize a large number of tokens all at once, whereas autoregressive LMs can really only produce one token at a time (when not batching, as in most inferece applications).&lt;/p></description><content:encoded><![CDATA[<p><strong>Note:</strong> Here, I hacked together a diffusion llm implementation on nanoGPT. All the code can be found in this <a href="https://github.com/hasithv/nanoDiffGPT">github repo</a></p>
 <p>I&rsquo;ve been really interested in <a href="/posts/flowdiffusion/flowdiff/">diffusion models</a> lately, and a really interesting application of them is in language modeling. Specifically, I am talking about diffusion LLMs, where an LM iteratively refines a text output. For example, the <a href="https://arxiv.org/abs/2502.09992">LLaDa</a> paper outlines a method to start from a fixed number of masked tokens and refine that window to produce a coherent output. The advantage with this is that it is able to parallelize a large number of tokens all at once, whereas autoregressive LMs can really only produce one token at a time (when not batching, as in most inferece applications).</p>
 <p>I really like this paradigm because diffusion models are able to pick up on coarse structures in the data, then refine down to finer-grained details. In images, this is very obvious as the overall structure of the image is traced out first and then the smaller details are then filled in; in language modeling, I believe that diffusion LLMs may be very primed to do long horizon tasks as can also outline the basic end-to-end structure of the task without having to learn to parse through long text ouputs that the model itself created.</p>
 <p>Anyways, LLaDa has been improved upon by <a href="https://arxiv.org/abs/2503.09573">block diffusion</a> to help bridge the gap between autoregressive models to produce more chat-bot like behavior (because a fixed length output is kind of difficult to make use of), and further descendents are still being researched such as with <a href="https://arxiv.org/abs/2505.15809">MMaDa</a>.</p>
@@ -197,8 +253,7 @@ $$<p>
 <li>For any unmasked tokens in $x_t$, keep them the same</li>
 <li>For any masked tokens in $x_t$, replace them with the corresponding token in $\hat{x}_0$ with probability $1-s$</li>
 <li>Set t = s and repeat from step (3) again until $s=0$</li>
-</ol>
-</blockquote>
+</ol></blockquote>
 <p>And the training algorithm is even simpler:</p>
 <blockquote>
 <ol>
@@ -206,8 +261,7 @@ $$<p>
 <li>For a sample, pick some probability $p$ to mask each token</li>
 <li>Predict the original, unmasked sample from the masked one.</li>
 <li>Compute CE loss between the predicted tokens that were masked and the actual tokens</li>
-</ol>
-</blockquote>
+</ol></blockquote>
 <h3 id="implementation">Implementation</h3>
 <p>As you can see, it can&rsquo;t be very hard to hack nanoGPT to do this. All we will need to do is introduce a mask token to the vocab, and edit the training loop and the generate function. The full edits are given below:</p>
 <h4 id="adding-the-mask-token">Adding the <code>&lt;|MASK|&gt;</code> Token</h4>
@@ -411,28 +465,20 @@ Hasting in a roseman.
 <p>It was a fun little experiment to convert nanoGPT into a diffusion LLM. I&rsquo;ve been thinking of other experiments on how to hijack architectures to make them do what I want, and so doing this was a good proof of concept as to how well it would work. Additionally, I got to explore diffusion LLMs, an area which I think holds tons of promise.</p>
 <h2 id="references">References</h2>
 <p>[1] GitHub repo - nanoDiffGPT: <a href="https://github.com/hasithv/nanoDiffGPT">https://github.com/hasithv/nanoDiffGPT</a></p>
-<p>[2] Diffusion notes: <a href="/posts/flowdiffusion/flowdiff/">http://localhost:1313/posts/flowdiffusion/flowdiff/</a></p>
+<p>[2] Diffusion notes: <a href="/posts/flowdiffusion/flowdiff/">https://hasithv.github.io/posts/flowdiffusion/flowdiff/</a></p>
 <p>[3] LLaDa paper: <a href="https://arxiv.org/abs/2502.09992">https://arxiv.org/abs/2502.09992</a></p>
 <p>[4] Block diffusion paper: <a href="https://arxiv.org/abs/2503.09573">https://arxiv.org/abs/2503.09573</a></p>
 <p>[5] MMaDa paper: <a href="https://arxiv.org/abs/2505.15809">https://arxiv.org/abs/2505.15809</a></p>
-]]></content:encoded>
-    </item>
-    <item>
-      <title>Lecture 2 - Constructing the Training Target</title>
-      <link>http://localhost:1313/posts/flowdiffusion/lec2/</link>
-      <pubDate>Mon, 22 Sep 2025 17:48:55 -0500</pubDate>
-      <guid>http://localhost:1313/posts/flowdiffusion/lec2/</guid>
-      <description>&lt;p&gt;To summarize &lt;a href=&#34;http://localhost:1313/posts/flowdiffusion/lec1/&#34;&gt;Lecture 1&lt;/a&gt;, we (given an $X_0 \sim p_{init}$) a flow model and a diffusion model to obtain trajectories from by solving the ODE and SDE,
-&lt;/p&gt;
+]]></content:encoded></item><item><title>Lecture 2 - Constructing the Training Target</title><link>https://hasithv.github.io/posts/flowdiffusion/lec2/</link><pubDate>Mon, 22 Sep 2025 17:48:55 -0500</pubDate><guid>https://hasithv.github.io/posts/flowdiffusion/lec2/</guid><description>&lt;p>To summarize &lt;a href="https://hasithv.github.io/posts/flowdiffusion/lec1/">Lecture 1&lt;/a>, we (given an $X_0 \sim p_{init}$) a flow model and a diffusion model to obtain trajectories from by solving the ODE and SDE,
+&lt;/p>
 $$
 \begin{align*}
 \text{d}X_t &amp;= u_t^\theta(X_t) \text{d}t \\
 X_t &amp;= u_t^\theta(X_t) \text{d}t + \sigma_t \text{d}W_t,
 \end{align*}
-$$&lt;p&gt;
+$$&lt;p>
 respectively. Now, our goal is to find the parameters $\theta$ that make $u_t^\theta$ a good approximation of our target vector field $u_t^\text{target}$. A simple loss function we could use is the mean squared error:
-&lt;/p&gt;</description>
-      <content:encoded><![CDATA[<p>To summarize <a href="/posts/flowdiffusion/lec1/">Lecture 1</a>, we (given an $X_0 \sim p_{init}$) a flow model and a diffusion model to obtain trajectories from by solving the ODE and SDE,
+&lt;/p></description><content:encoded><![CDATA[<p>To summarize <a href="/posts/flowdiffusion/lec1/">Lecture 1</a>, we (given an $X_0 \sim p_{init}$) a flow model and a diffusion model to obtain trajectories from by solving the ODE and SDE,
 </p>
 $$
 \begin{align*}
@@ -501,8 +547,7 @@ will yield the marginal probability path $p_t$:
 $$
 X_0 \sim p_{init}, \quad \frac{\text{d}}{\text{d}t} X_t = u_t^\text{target}(X_t) \implies X_t \sim p_t.
 $$<p>
-In other words, $u_t^\text{target}$ converts $p_{init}$ to $p_data$.</p>
-</blockquote>
+In other words, $u_t^\text{target}$ converts $p_{init}$ to $p_data$.</p></blockquote>
 <h3 id="sdes">SDEs</h3>
 <p>For SDEs, we express the marginal score function in terms of the conditional score function:
 </p>
@@ -527,33 +572,23 @@ will follow the probability path $p_t$.</p>
 $$
 X_0 \sim p_{init}, \quad \text{d}X_t = \left[ u_t^\text{target}(X_t) + \frac{\sigma_t^2}{2} \nabla \log p_t(X_t) \right] \text{d}t + \sigma_t \text{d}W_t \implies X_t \sim p_t.
 $$<p>
-will yield the same marginal probability path $p_t$.</p>
-</blockquote>
+will yield the same marginal probability path $p_t$.</p></blockquote>
 <p>Again, Theorem 13 is useful since it allows us to express $\nabla \log p_t(x)$ in terms of $\nabla \log p_t(x|z)$.</p>
 <p>Finally, I&rsquo;d like to connect the SDE above to Langevin dynamics. In the case where the probability path is static ($p_t = p$) and $u_t^{\text{target}} = 0$, we obtain the SDE
 </p>
 $$dX_t = \frac{\sigma^2_t}{2} \nabla \log p(X_t) dt + \sigma_t dW_t.$$<p>
 This special case is known as Langevin dynamics, and you can kind of get an idea of how the SDE evolves since it satisifes the Fokker-Planck equation&ndash;meaning if $X_0 \sim p_{init}$, then $X_t \sim p$ for $t \geq 0$.</p>
-]]></content:encoded>
-    </item>
-    <item>
-      <title>Introduction to Flow Matching and Diffusion Models</title>
-      <link>http://localhost:1313/posts/flowdiffusion/flowdiff/</link>
-      <pubDate>Tue, 16 Sep 2025 19:54:25 -0500</pubDate>
-      <guid>http://localhost:1313/posts/flowdiffusion/flowdiff/</guid>
-      <description>&lt;p&gt;Here are my notes for MIT CSAIL&amp;rsquo;s course titled &lt;a href=&#34;https://diffusion.csail.mit.edu/&#34;&gt;&lt;em&gt;Introduction to Flow Matching and Diffusion Models&lt;/em&gt;&lt;/a&gt;. While I am finding the labs very helpful and making sure I do them, I will not be documenting my progress on them here.&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;Lecture 1 - &lt;a href=&#34;http://localhost:1313/posts/flowdiffusion/lec1/&#34;&gt;Flow and Diffusion Models&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;Lecture 2 - &lt;a href=&#34;http://localhost:1313/posts/flowdiffusion/lec2/&#34;&gt;Constructing the Training Target&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;Lecture 3 - &lt;a href=&#34;http://localhost:1313/posts/flowdiffusion/lec3/&#34;&gt;Flow Matching and Score Matching&lt;/a&gt;&lt;/li&gt;
-&lt;/ul&gt;</description>
-      <content:encoded><![CDATA[<p>Here are my notes for MIT CSAIL&rsquo;s course titled <a href="https://diffusion.csail.mit.edu/"><em>Introduction to Flow Matching and Diffusion Models</em></a>. While I am finding the labs very helpful and making sure I do them, I will not be documenting my progress on them here.</p>
+]]></content:encoded></item><item><title>Introduction to Flow Matching and Diffusion Models</title><link>https://hasithv.github.io/posts/flowdiffusion/flowdiff/</link><pubDate>Tue, 16 Sep 2025 19:54:25 -0500</pubDate><guid>https://hasithv.github.io/posts/flowdiffusion/flowdiff/</guid><description>&lt;p>Here are my notes for MIT CSAIL&amp;rsquo;s course titled &lt;a href="https://diffusion.csail.mit.edu/">&lt;em>Introduction to Flow Matching and Diffusion Models&lt;/em>&lt;/a>. While I am finding the labs very helpful and making sure I do them, I will not be documenting my progress on them here.&lt;/p>
+&lt;ul>
+&lt;li>Lecture 1 - &lt;a href="https://hasithv.github.io/posts/flowdiffusion/lec1/">Flow and Diffusion Models&lt;/a>&lt;/li>
+&lt;li>Lecture 2 - &lt;a href="https://hasithv.github.io/posts/flowdiffusion/lec2/">Constructing the Training Target&lt;/a>&lt;/li>
+&lt;li>Lecture 3 - &lt;a href="https://hasithv.github.io/posts/flowdiffusion/lec3/">Flow Matching and Score Matching&lt;/a>&lt;/li>
+&lt;li>Lecture 4 - &lt;a href="https://hasithv.github.io/posts/flowdiffusion/lec4/">Guided Diffusion Models&lt;/a>&lt;/li>
+&lt;/ul></description><content:encoded><![CDATA[<p>Here are my notes for MIT CSAIL&rsquo;s course titled <a href="https://diffusion.csail.mit.edu/"><em>Introduction to Flow Matching and Diffusion Models</em></a>. While I am finding the labs very helpful and making sure I do them, I will not be documenting my progress on them here.</p>
 <ul>
 <li>Lecture 1 - <a href="/posts/flowdiffusion/lec1/">Flow and Diffusion Models</a></li>
 <li>Lecture 2 - <a href="/posts/flowdiffusion/lec2/">Constructing the Training Target</a></li>
 <li>Lecture 3 - <a href="/posts/flowdiffusion/lec3/">Flow Matching and Score Matching</a></li>
+<li>Lecture 4 - <a href="/posts/flowdiffusion/lec4/">Guided Diffusion Models</a></li>
 </ul>
-]]></content:encoded>
-    </item>
-  </channel>
-</rss>
+]]></content:encoded></item></channel></rss>

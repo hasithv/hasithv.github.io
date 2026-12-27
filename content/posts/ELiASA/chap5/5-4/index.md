@@ -1,4 +1,6 @@
 +++
+notebook = "Applied Stochastic Analysis"
+
 tags = ["stochastics", "probability", "lecture"]
 title = '5.4 - Gaussian Processes'
 author = "Hasith Vattikuti"

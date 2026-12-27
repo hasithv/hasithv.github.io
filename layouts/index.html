@@ -1,0 +1,32 @@
+{{ define "main" }}
+{{ $posts := where (where site.RegularPages "Section" "posts") "Params.notebook" "eq" nil }}
+{{ $posts = where $posts "Params.hiddenInHomeList" "ne" true }}
+<div class="home-spread">
+<section class="home-margin">
+{{ partial "home_info.html" . }}
+</section>
+<div class="writing-desk">
+<div class="contents-heading"><h2>Latest writing</h2><a href="{{ "archives/" | relURL }}">Archive →</a></div>
+{{ range first 1 $posts.ByDate.Reverse }}
+<article class="lead-essay">
+<p class="entry-footer">{{ .Date.Format "January 2, 2006" }} · {{ partial "author.html" . }}</p>
+<h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+{{ with partial "post_thumbnail.html" . }}<img class="lead-thumbnail" src="{{ . }}" alt="" width="160" height="110">{{ end }}
+<p class="lead-summary">{{ .Summary | plainify | htmlUnescape | truncate 240 }}</p>
+<a class="read-essay" href="{{ .RelPermalink }}">Read essay <span aria-hidden="true">→</span></a>
+</article>
+{{ end }}
+<section class="home-recent">
+<h2 class="section-label">Recent entries</h2>
+{{ range first 3 (after 1 $posts.ByDate.Reverse) }}
+<article class="shelf-entry">
+{{ with partial "post_thumbnail.html" . }}<img class="shelf-thumbnail" src="{{ . }}" alt="" loading="lazy" width="80" height="60">{{ end }}
+<h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+<p class="entry-footer">{{ .Date.Format "Jan 2006" }} · {{ partial "author.html" . }}</p>
+</article>
+{{ end }}
+<a class="read-essay" href="{{ "archives/" | relURL }}">Browse the archive →</a>
+</section>
+</div>
+</div>
+{{ end }}

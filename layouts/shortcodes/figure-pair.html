@@ -1,0 +1,7 @@
+<figure class="figure-pair">
+  <div class="figure-pair-images">
+    <a href="{{ .Get "left" }}" aria-label="View left plot at full size"><img src="{{ .Get "left" }}" alt="{{ .Get "leftAlt" }}" loading="lazy"></a>
+    <a href="{{ .Get "right" }}" aria-label="View right plot at full size"><img src="{{ .Get "right" }}" alt="{{ .Get "rightAlt" }}" loading="lazy"></a>
+  </div>
+  <figcaption>{{ .Get "caption" | markdownify }}</figcaption>
+</figure>

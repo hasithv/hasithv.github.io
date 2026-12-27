@@ -1,0 +1,11 @@
+{{- with site.Params.homeInfoParams }}
+<article class="first-entry home-info">
+    {{ with resources.Get "images/hasith-square.jpg" }}
+    {{ $portrait := .Resize "480x webp q85" }}
+    <img class="home-portrait" src="{{ $portrait.RelPermalink }}" alt="Hasith Vattikuti" width="{{ $portrait.Width }}" height="{{ $portrait.Height }}">
+    {{ end }}
+    <header class="entry-header"><h1>{{ .Title | markdownify }}</h1></header>
+    <div class="entry-content">{{ .Content | markdownify }}</div>
+    <footer class="entry-footer">{{ partial "social_icons.html" (dict "align" .AlignSocialIconsTo) }}</footer>
+</article>
+{{- end -}}

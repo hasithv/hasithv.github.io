@@ -1,4 +1,6 @@
 +++
+notebook = "Flow Matching and Diffusion Models"
+
 title = 'Lecture 1 - Flow and Diffusion Models'
 date = 2025-09-16T19:54:48-05:00
 draft = false

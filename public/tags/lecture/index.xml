@@ -1,26 +1,10 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
-  <channel>
-    <title>Lecture on HasithAlted</title>
-    <link>http://localhost:1313/tags/lecture/</link>
-    <description>Recent content in Lecture on HasithAlted</description>
-    <generator>Hugo -- 0.152.2</generator>
-    <language>en-us</language>
-    <lastBuildDate>Mon, 12 Aug 2024 00:29:17 -0500</lastBuildDate>
-    <atom:link href="http://localhost:1313/tags/lecture/index.xml" rel="self" type="application/rss+xml" />
-    <item>
-      <title>6.2 - The Invariance Principle</title>
-      <link>http://localhost:1313/posts/eliasa/chap6/6-2/</link>
-      <pubDate>Mon, 12 Aug 2024 00:29:17 -0500</pubDate>
-      <guid>http://localhost:1313/posts/eliasa/chap6/6-2/</guid>
-      <description>&lt;p&gt;Let $\{\xi_m\}_{n \in \mathbb{N}}$ be a sequence of i.i.d. random variables such that $\mathbb{E}[\xi_n] = 0$ and $\mathbb{E}[\xi_n^2] = 1$. Then, define
-&lt;/p&gt;
-$$S_0 = 0, \quad S_N = \sum_{i=1}^N \xi_i$$&lt;p&gt;and by the Central Limit Theorem, rescaling $S_N$ by $\sqrt{N}$, we get that
-&lt;/p&gt;
-$$\frac{S_N}{\sqrt{N}} \xrightarrow{d} \mathcal{N}(0,1)$$&lt;p&gt;
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel><title>Lecture on HasithAlted</title><link>https://hasithv.github.io/tags/lecture/</link><description>Recent content in Lecture on HasithAlted</description><generator>Hugo -- 0.147.0</generator><language>en-us</language><lastBuildDate>Mon, 12 Aug 2024 00:29:17 -0500</lastBuildDate><atom:link href="https://hasithv.github.io/tags/lecture/index.xml" rel="self" type="application/rss+xml"/><item><title>6.2 - The Invariance Principle</title><link>https://hasithv.github.io/posts/eliasa/chap6/6-2/</link><pubDate>Mon, 12 Aug 2024 00:29:17 -0500</pubDate><guid>https://hasithv.github.io/posts/eliasa/chap6/6-2/</guid><description>&lt;p>Let $\{\xi_m\}_{n \in \mathbb{N}}$ be a sequence of i.i.d. random variables such that $\mathbb{E}[\xi_n] = 0$ and $\mathbb{E}[\xi_n^2] = 1$. Then, define
+&lt;/p>
+$$S_0 = 0, \quad S_N = \sum_{i=1}^N \xi_i$$&lt;p>and by the Central Limit Theorem, rescaling $S_N$ by $\sqrt{N}$, we get that
+&lt;/p>
+$$\frac{S_N}{\sqrt{N}} \xrightarrow{d} \mathcal{N}(0,1)$$&lt;p>
 (the $\xrightarrow{d}$ means convergence in distribution) as $N \rightarrow \infty$. Using this, we can define a continuous random function $W^N_t$ on $t \in [0,1]$ such that $W_0^N = 0$ and
-&lt;/p&gt;</description>
-      <content:encoded><![CDATA[<p>Let $\{\xi_m\}_{n \in \mathbb{N}}$ be a sequence of i.i.d. random variables such that $\mathbb{E}[\xi_n] = 0$ and $\mathbb{E}[\xi_n^2] = 1$. Then, define
+&lt;/p></description><content:encoded><![CDATA[<p>Let $\{\xi_m\}_{n \in \mathbb{N}}$ be a sequence of i.i.d. random variables such that $\mathbb{E}[\xi_n] = 0$ and $\mathbb{E}[\xi_n^2] = 1$. Then, define
 </p>
 $$S_0 = 0, \quad S_N = \sum_{i=1}^N \xi_i$$<p>and by the Central Limit Theorem, rescaling $S_N$ by $\sqrt{N}$, we get that
 </p>
@@ -33,29 +17,20 @@ $$W_t^N = \frac{1}{\sqrt{N}}(\theta S_k + (1-\theta)S_{k+1}), \quad Nt \in (k,k+
 <p><strong>Theorem 6.4:</strong><em>(Wiener Process)</em> As $N \rightarrow \infty$,
 </p>
 $$W^N \xrightarrow{d} W$$<p>
-where $W$ is the Wiener process and the distribution of $W$ on $\Omega \in C[0,1]$ is called the Wiener measure.</p>
-</blockquote>
-]]></content:encoded>
-    </item>
-    <item>
-      <title>6.1 - The Diffusion Limit of Random Walks</title>
-      <link>http://localhost:1313/posts/eliasa/chap6/6-1/</link>
-      <pubDate>Sat, 10 Aug 2024 15:41:44 -0700</pubDate>
-      <guid>http://localhost:1313/posts/eliasa/chap6/6-1/</guid>
-      <description>&lt;h2 id=&#34;random-walk&#34;&gt;Random Walk&lt;/h2&gt;
-&lt;p&gt;Let $\{\xi_i\}$ be i.i.d. random variables such that $\xi_i = \pm 1$ with probability $1/2$. Then, define
-&lt;/p&gt;
-$$X_n = \sum_{k=1}^{n} \xi_k, \quad X_0 = 0.$$&lt;p&gt;
+where $W$ is the Wiener process and the distribution of $W$ on $\Omega \in C[0,1]$ is called the Wiener measure.</p></blockquote>
+]]></content:encoded></item><item><title>6.1 - The Diffusion Limit of Random Walks</title><link>https://hasithv.github.io/posts/eliasa/chap6/6-1/</link><pubDate>Sat, 10 Aug 2024 15:41:44 -0700</pubDate><guid>https://hasithv.github.io/posts/eliasa/chap6/6-1/</guid><description>&lt;h2 id="random-walk">Random Walk&lt;/h2>
+&lt;p>Let $\{\xi_i\}$ be i.i.d. random variables such that $\xi_i = \pm 1$ with probability $1/2$. Then, define
+&lt;/p>
+$$X_n = \sum_{k=1}^{n} \xi_k, \quad X_0 = 0.$$&lt;p>
 $\{X_n\}$ is the familiar symmetric random walk on $\mathbb{Z}$. Let $W(m,n) = \mathbb{P}(X_N = m)$. It is easy to see that
-&lt;/p&gt;
-$$W(m,n) = {N \choose (N+m)/2} \left( \frac{1}{2} \right)^N$$&lt;p&gt;
+&lt;/p>
+$$W(m,n) = {N \choose (N+m)/2} \left( \frac{1}{2} \right)^N$$&lt;p>
 and that the mean and std are
-&lt;/p&gt;
-$$\mathbb{E}[X_N] = 0, \quad \sigma^2_{X_N} = N$$&lt;h2 id=&#34;diffusion-coefficient&#34;&gt;Diffusion Coefficient&lt;/h2&gt;
-&lt;blockquote&gt;
-&lt;p&gt;&lt;strong&gt;Definition 6.2:&lt;/strong&gt; &lt;em&gt;(Diffusion coefficient)&lt;/em&gt;. The diffusion coefficient $D$ is defined as
-&lt;/p&gt;</description>
-      <content:encoded><![CDATA[<h2 id="random-walk">Random Walk</h2>
+&lt;/p>
+$$\mathbb{E}[X_N] = 0, \quad \sigma^2_{X_N} = N$$&lt;h2 id="diffusion-coefficient">Diffusion Coefficient&lt;/h2>
+&lt;blockquote>
+&lt;p>&lt;strong>Definition 6.2:&lt;/strong> &lt;em>(Diffusion coefficient)&lt;/em>. The diffusion coefficient $D$ is defined as
+&lt;/p></description><content:encoded><![CDATA[<h2 id="random-walk">Random Walk</h2>
 <p>Let $\{\xi_i\}$ be i.i.d. random variables such that $\xi_i = \pm 1$ with probability $1/2$. Then, define
 </p>
 $$X_n = \sum_{k=1}^{n} \xi_k, \quad X_0 = 0.$$<p>
@@ -72,8 +47,7 @@ $$D = \frac{\langle (X_N - X_0)^2 \rangle}{2N}$$<p>
 And for a general stochastic process it is
 </p>
 $$D = \lim_{t \rightarrow \infty} \frac{\langle (X_t - X_0)^2 \rangle}{2dt}$$<p>
-where $d$ is the space dimension.</p>
-</blockquote>
+where $d$ is the space dimension.</p></blockquote>
 <p>Intuitively, the diffusion coefficient tells us the rate at which variance changes [<a href="https://physics.stackexchange.com/a/52977/250863">1</a>]. For the random walk, $D = 1/2$.</p>
 <h2 id="continuum-limit-of-the-random-walk">Continuum limit of the random walk</h2>
 <p>Let&rsquo;s define the step length of the random walk to be $l$ and the timestep to be $\tau$. Now, fixing $(x,t)$ consider the following limit:
@@ -160,30 +134,19 @@ $$\begin{align}
 </p>
 $$ \mathbb{P}\left(\frac{\gamma (2n)}{2n} \leq x \right) = \frac{2}{\pi} \arcsin \sqrt{x} $$<p>
 The consequence of this theorem is that it is most likely for a radnom walk to spend either almost all of its time on the positive side, or for it to spend almost no time on the positive side.</p>
-<p>We can do this because there was no reason to limit the lower bound to $1/2$ rather than $0$ in the derivation</p>
-</blockquote>
+<p>We can do this because there was no reason to limit the lower bound to $1/2$ rather than $0$ in the derivation</p></blockquote>
 <h2 id="references">References</h2>
 <ol>
 <li>Helena (<a href="https://physics.stackexchange.com/users/12948/helena)">https://physics.stackexchange.com/users/12948/helena)</a>, What is the physical meaning of diffusion coefficient?, URL (version: 2014-12-03): <a href="https://physics.stackexchange.com/q/52977https://physics.stackexchange.com/a/52977/250863">https://physics.stackexchange.com/q/52977https://physics.stackexchange.com/a/52977/250863</a></li>
 <li>Ackelsberg, Ethan (<a href="https://math.osu.edu/sites/math.osu.edu/files/What_is_2018_Arcsine_Law.pdf)">https://math.osu.edu/sites/math.osu.edu/files/What_is_2018_Arcsine_Law.pdf)</a>, What is the Arcsine Law?, URL (version: 2024-08-11): <a href="https://math.osu.edu/sites/math.osu.edu/files/What_is_2018_Arcsine_Law.pdf">https://math.osu.edu/sites/math.osu.edu/files/What_is_2018_Arcsine_Law.pdf</a></li>
 </ol>
-]]></content:encoded>
-    </item>
-    <item>
-      <title>5.4 - Gaussian Processes</title>
-      <link>http://localhost:1313/posts/eliasa/chap5/5-4/</link>
-      <pubDate>Tue, 06 Aug 2024 21:17:49 -0700</pubDate>
-      <guid>http://localhost:1313/posts/eliasa/chap5/5-4/</guid>
-      <description>&lt;blockquote&gt;
-&lt;p&gt;&lt;strong&gt;Definition 5.9:&lt;/strong&gt; A stochasitc process $\{X_t\}_{t \geq 0}$ is a &lt;em&gt;Gaussian Process&lt;/em&gt; if its finite dimensional distributions are consistent Gaussian measures for any $0 \leq t_1 &lt; t_2 &lt; \ldots &lt; t_k$.&lt;/p&gt;
-&lt;/blockquote&gt;
-&lt;p&gt;Recall that a Gaussian random vector $\mathbf{X} = (X_1, X_2,\ldots,X_n)^T$ is completely characterized by its first and second moments
-&lt;/p&gt;
-$$\mathbf{m} = \mathbb{E}[\mathbf{X}], \quad \mathbf{K} = \mathbb{E}[(\mathbf{X} - \mathbf{m}) (\mathbf{X} - \mathbf{m})^T]$$&lt;p&gt;Meaning that the characteristic function is expressed only in terms of $\mathbf{m}$ and $\mathbf{K}$
-&lt;/p&gt;</description>
-      <content:encoded><![CDATA[<blockquote>
-<p><strong>Definition 5.9:</strong> A stochasitc process $\{X_t\}_{t \geq 0}$ is a <em>Gaussian Process</em> if its finite dimensional distributions are consistent Gaussian measures for any $0 \leq t_1 < t_2 < \ldots < t_k$.</p>
-</blockquote>
+]]></content:encoded></item><item><title>5.4 - Gaussian Processes</title><link>https://hasithv.github.io/posts/eliasa/chap5/5-4/</link><pubDate>Tue, 06 Aug 2024 21:17:49 -0700</pubDate><guid>https://hasithv.github.io/posts/eliasa/chap5/5-4/</guid><description>&lt;blockquote>
+&lt;p>&lt;strong>Definition 5.9:&lt;/strong> A stochasitc process $\{X_t\}_{t \geq 0}$ is a &lt;em>Gaussian Process&lt;/em> if its finite dimensional distributions are consistent Gaussian measures for any $0 \leq t_1 &lt; t_2 &lt; \ldots &lt; t_k$.&lt;/p>&lt;/blockquote>
+&lt;p>Recall that a Gaussian random vector $\mathbf{X} = (X_1, X_2,\ldots,X_n)^T$ is completely characterized by its first and second moments
+&lt;/p>
+$$\mathbf{m} = \mathbb{E}[\mathbf{X}], \quad \mathbf{K} = \mathbb{E}[(\mathbf{X} - \mathbf{m}) (\mathbf{X} - \mathbf{m})^T]$$&lt;p>Meaning that the characteristic function is expressed only in terms of $\mathbf{m}$ and $\mathbf{K}$
+&lt;/p></description><content:encoded><![CDATA[<blockquote>
+<p><strong>Definition 5.9:</strong> A stochasitc process $\{X_t\}_{t \geq 0}$ is a <em>Gaussian Process</em> if its finite dimensional distributions are consistent Gaussian measures for any $0 \leq t_1 < t_2 < \ldots < t_k$.</p></blockquote>
 <p>Recall that a Gaussian random vector $\mathbf{X} = (X_1, X_2,\ldots,X_n)^T$ is completely characterized by its first and second moments
 </p>
 $$\mathbf{m} = \mathbb{E}[\mathbf{X}], \quad \mathbf{K} = \mathbb{E}[(\mathbf{X} - \mathbf{m}) (\mathbf{X} - \mathbf{m})^T]$$<p>Meaning that the characteristic function is expressed only in terms of $\mathbf{m}$ and $\mathbf{K}$
@@ -198,8 +161,7 @@ $$\mathbb{E} \left[ \int_0^T X_t^2 dt \right] < \infty$$<p>
 then $m \in L^2_t$. Also, the operator
 </p>
 $$\mathcal{K} f(s) := \int_0^T K(s,t) f(t) dt$$<p>
-is nonnegative, compact on $L^2_t$</p>
-</blockquote>
+is nonnegative, compact on $L^2_t$</p></blockquote>
 <blockquote>
 <p><strong>Proof:</strong> For the first statement,
 </p>
@@ -217,8 +179,7 @@ which lets us conclude that $K \in L^2([0,T] \times [0,T])$, which tells us that
 <p>Furthermore, noting that $K$ is symmetric which means that $\mathcal{K}$ is self adjoint, and we can say
 </p>
 $$(\mathcal{K}f, f) = \int_0^T \int_0^T \mathbb{E}[(X_t - m(t))]\mathbb{E}[(X_s - m(s))]f(t)f(s) ds dt \geq 0$$<p>
-by symmetry of $s$ and $t$.</p>
-</blockquote>
+by symmetry of $s$ and $t$.</p></blockquote>
 <p>If we want to extend the characteristic to $L_t$ rather than the finite dimensional version, we can write
 </p>
 $$\mathbb{E}[e^{i(\xi,X)}] = e^{i(\xi,m) - \frac{1}{2} (\xi, \mathcal{K} \xi)}, \quad \xi \in L^2_t$$<p>
@@ -228,27 +189,18 @@ With $(\xi,m) = \int_a^b \xi(t) m(t) dt$ and $\mathcal{K}\xi (t) = \int_a^b K(t,
 </p>
 $$X_t = \sum_{k=1}^\infty \alpha_k \sqrt{\lambda_k} \phi_k(t)$$<p>
 Where $\alpha_k$ is a standard normal random variable $\mathscr{N}(0,1)$</p>
-<p>&#x26a0;&#xfe0f; I am omitting the proof because I feel the result is easy enough to intuitively grasp, and also it is a little theoretical, so maybe I should revisit it if I get more comfortable with proving covergence in probability.</p>
-</blockquote>
-]]></content:encoded>
-    </item>
-    <item>
-      <title>5.3 - Markov Processes</title>
-      <link>http://localhost:1313/posts/eliasa/chap5/5-3/</link>
-      <pubDate>Sat, 03 Aug 2024 23:22:06 -0700</pubDate>
-      <guid>http://localhost:1313/posts/eliasa/chap5/5-3/</guid>
-      <description>&lt;h2 id=&#34;markov-processes-in-continuous-time-and-space&#34;&gt;Markov processes in continuous time and space&lt;/h2&gt;
-&lt;p&gt;Given a probability space $(\Omega, \mathcal{F}, \mathbb{P})$ and the filtration $\mathbb{F} = (\mathcal{F}_t)_{t \geq 0}$, a stochastic process $X_t$ is called a Markov process wrt $\mathcal{F}_t$ if&lt;/p&gt;
-&lt;ol&gt;
-&lt;li&gt;$X_t$ is $\mathcal{F}_t$-adapted&lt;/li&gt;
-&lt;li&gt;For any $t \geq s$ and $B \in \mathcal{R}$, we have
+<p>&#x26a0;&#xfe0f; I am omitting the proof because I feel the result is easy enough to intuitively grasp, and also it is a little theoretical, so maybe I should revisit it if I get more comfortable with proving covergence in probability.</p></blockquote>
+]]></content:encoded></item><item><title>5.3 - Markov Processes</title><link>https://hasithv.github.io/posts/eliasa/chap5/5-3/</link><pubDate>Sat, 03 Aug 2024 23:22:06 -0700</pubDate><guid>https://hasithv.github.io/posts/eliasa/chap5/5-3/</guid><description>&lt;h2 id="markov-processes-in-continuous-time-and-space">Markov processes in continuous time and space&lt;/h2>
+&lt;p>Given a probability space $(\Omega, \mathcal{F}, \mathbb{P})$ and the filtration $\mathbb{F} = (\mathcal{F}_t)_{t \geq 0}$, a stochastic process $X_t$ is called a Markov process wrt $\mathcal{F}_t$ if&lt;/p>
+&lt;ol>
+&lt;li>$X_t$ is $\mathcal{F}_t$-adapted&lt;/li>
+&lt;li>For any $t \geq s$ and $B \in \mathcal{R}$, we have
 $$\mathbb{P}(X_t \in B | \mathcal{F}_s) = \mathbb{P}(X_t \in B | X_s)$$
 Essentially, this is saying that history doesn&amp;rsquo;t matter, only the current state matters. We can associate a family of probability measures $\{\mathbb{P}^x\}_{x\in\mathbb{R}}$ for the processes starting at $x$ by defining $\mu_0$ to be the point mass at $x$. Then, we still have
 $$\mathbb{P}^x(X_t \in B | \mathcal{F}_s) = \mathbb{P}^x(X_t \in B | X_s), \quad t \geq s$$
-and $\mathbb{E}[f(X_0)] = f(x)$ for any function $f \in C(\mathbb{R})$.&lt;/li&gt;
-&lt;/ol&gt;
-&lt;p&gt;&amp;#x26a0;&amp;#xfe0f; I am not fully confident on what the above section is saying. Specifically, I am having trouble with understanding how we are defining $\mathbb{P}^x$. However, I can understand the strong markov property, so I think I should be okay moving forward.&lt;/p&gt;</description>
-      <content:encoded><![CDATA[<h2 id="markov-processes-in-continuous-time-and-space">Markov processes in continuous time and space</h2>
+and $\mathbb{E}[f(X_0)] = f(x)$ for any function $f \in C(\mathbb{R})$.&lt;/li>
+&lt;/ol>
+&lt;p>&amp;#x26a0;&amp;#xfe0f; I am not fully confident on what the above section is saying. Specifically, I am having trouble with understanding how we are defining $\mathbb{P}^x$. However, I can understand the strong markov property, so I think I should be okay moving forward.&lt;/p></description><content:encoded><![CDATA[<h2 id="markov-processes-in-continuous-time-and-space">Markov processes in continuous time and space</h2>
 <p>Given a probability space $(\Omega, \mathcal{F}, \mathbb{P})$ and the filtration $\mathbb{F} = (\mathcal{F}_t)_{t \geq 0}$, a stochastic process $X_t$ is called a Markov process wrt $\mathcal{F}_t$ if</p>
 <ol>
 <li>$X_t$ is $\mathcal{F}_t$-adapted</li>
@@ -350,8 +302,7 @@ $$(g, \mathcal{A}f) = (\mathcal{A}^* g, f), \quad \forall \; f\in \mathscr{B}, g
 And defining $f^\pm(n) := f(n \pm 1)$, then we require
 </p>
 $$(\mathcal{A}^*g, f) = \lambda(g,f^+) - \lambda(g,f)$$<p>
-Then if we note that $(g,f^+) = (g^-,f)$ (this is the part I cannot justify), then it follows that $\mathcal{A}^*f(n) = \lambda(f(n-1) - f(n))$</p>
-</blockquote>
+Then if we note that $(g,f^+) = (g^-,f)$ (this is the part I cannot justify), then it follows that $\mathcal{A}^*f(n) = \lambda(f(n-1) - f(n))$</p></blockquote>
 <p>Again, lets compute the time derivative of $u(t,n) = \mathbb{E}^n[f(X_t)]$
 </p>
 $$\begin{align}
@@ -369,22 +320,12 @@ $$\begin{align}
 &= (\mathcal{A}^* \mathbf{\nu})_n
 \end{align}$$<p>&#x26a0;&#xfe0f; I keep getting $\lambda(\nu_{n+1} - \nu_n)$, which disagrees with the book. Where did I go wrong?</p>
 <p>Notice how both Markov processes satisfied the forward Kolmogrov equation for the distribution, and the backwards for the expected values. This is a general property of Markov processes (wow!) that will be revisited.</p>
-]]></content:encoded>
-    </item>
-    <item>
-      <title>5.2 - Filtration and Stopping Time</title>
-      <link>http://localhost:1313/posts/eliasa/chap5/5-2/</link>
-      <pubDate>Sat, 03 Aug 2024 18:57:02 -0700</pubDate>
-      <guid>http://localhost:1313/posts/eliasa/chap5/5-2/</guid>
-      <description>&lt;h2 id=&#34;filtration&#34;&gt;Filtration&lt;/h2&gt;
-&lt;blockquote&gt;
-&lt;p&gt;&lt;strong&gt;Definition 5.3:&lt;/strong&gt; (Filtration). Given a probability space, the filtration is a nondecreaseing family of $\sigma$-algebras $\{\mathcal{F}_t\}_{t \leq 0}$ such that $\mathcal{F}_s \subset \mathcal{F}_t \subset \mathcal{F}$ for all $0 \leq s &lt; t$.&lt;/p&gt;
-&lt;/blockquote&gt;
-&lt;p&gt;Intuitively, the filtration is a sigma algebra of events that can be determined before time $t$ (we can&amp;rsquo;t lose information by foing forward in time). A stochastic process is called &lt;em&gt;$\mathcal{F}_t$-adapted&lt;/em&gt; if it is measurable with respect to $\mathcal{F}_t$; that is, for all $B \in \mathcal{R}$, $X_t^{-1}(B) \in \mathcal{F}_t$. We can always assume that the $\mathcal{F}_t$ contains $F_t^{X}$ and all sets of measure zero, where $F_t^{X} = \sigma(X_s, s \leq t)$ is the sigma algebra generated by the process $X$ up to time $t$.&lt;/p&gt;</description>
-      <content:encoded><![CDATA[<h2 id="filtration">Filtration</h2>
+]]></content:encoded></item><item><title>5.2 - Filtration and Stopping Time</title><link>https://hasithv.github.io/posts/eliasa/chap5/5-2/</link><pubDate>Sat, 03 Aug 2024 18:57:02 -0700</pubDate><guid>https://hasithv.github.io/posts/eliasa/chap5/5-2/</guid><description>&lt;h2 id="filtration">Filtration&lt;/h2>
+&lt;blockquote>
+&lt;p>&lt;strong>Definition 5.3:&lt;/strong> (Filtration). Given a probability space, the filtration is a nondecreaseing family of $\sigma$-algebras $\{\mathcal{F}_t\}_{t \leq 0}$ such that $\mathcal{F}_s \subset \mathcal{F}_t \subset \mathcal{F}$ for all $0 \leq s &lt; t$.&lt;/p>&lt;/blockquote>
+&lt;p>Intuitively, the filtration is a sigma algebra of events that can be determined before time $t$ (we can&amp;rsquo;t lose information by foing forward in time). A stochastic process is called &lt;em>$\mathcal{F}_t$-adapted&lt;/em> if it is measurable with respect to $\mathcal{F}_t$; that is, for all $B \in \mathcal{R}$, $X_t^{-1}(B) \in \mathcal{F}_t$. We can always assume that the $\mathcal{F}_t$ contains $F_t^{X}$ and all sets of measure zero, where $F_t^{X} = \sigma(X_s, s \leq t)$ is the sigma algebra generated by the process $X$ up to time $t$.&lt;/p></description><content:encoded><![CDATA[<h2 id="filtration">Filtration</h2>
 <blockquote>
-<p><strong>Definition 5.3:</strong> (Filtration). Given a probability space, the filtration is a nondecreaseing family of $\sigma$-algebras $\{\mathcal{F}_t\}_{t \leq 0}$ such that $\mathcal{F}_s \subset \mathcal{F}_t \subset \mathcal{F}$ for all $0 \leq s < t$.</p>
-</blockquote>
+<p><strong>Definition 5.3:</strong> (Filtration). Given a probability space, the filtration is a nondecreaseing family of $\sigma$-algebras $\{\mathcal{F}_t\}_{t \leq 0}$ such that $\mathcal{F}_s \subset \mathcal{F}_t \subset \mathcal{F}$ for all $0 \leq s < t$.</p></blockquote>
 <p>Intuitively, the filtration is a sigma algebra of events that can be determined before time $t$ (we can&rsquo;t lose information by foing forward in time). A stochastic process is called <em>$\mathcal{F}_t$-adapted</em> if it is measurable with respect to $\mathcal{F}_t$; that is, for all $B \in \mathcal{R}$, $X_t^{-1}(B) \in \mathcal{F}_t$. We can always assume that the $\mathcal{F}_t$ contains $F_t^{X}$ and all sets of measure zero, where $F_t^{X} = \sigma(X_s, s \leq t)$ is the sigma algebra generated by the process $X$ up to time $t$.</p>
 <p>As an example, in a series of coin flips, when $n=0$
 </p>
@@ -407,24 +348,15 @@ $$\{T \leq n\} \in \mathcal{F}_n$$</blockquote>
 <ul>
 <li>(1) if $T_1, T_2$ are stopping times, then $T_1 \wedge T_2, T_1 \vee T_2, T_1 + T_2$ are stopping times</li>
 <li>(2) if $\{T_k\}_{k \geq 1}$ are stopping times then $\sup_k T_k, \inf_k T_k, \limsup_k T_k, \liminf_k T_k$ are stopping times</li>
-</ul>
-</blockquote>
+</ul></blockquote>
 <blockquote>
 <p><strong>Definition 5.6:</strong> (Stopping time for continuous time stochastic processes). A stopping time is a random variable $T$ taking values in $[0,\infty]$ such that for any $t \in \mathbb{\bar{R}}^+$,
 </p>
 $$\{T \leq t\} \in \mathcal{F}_t$$</blockquote>
 <p>Note that we cannot swap the inequality for an equals sign in the definition of a stopping time for continuous time processes. Furthermore, porposition 5.5 holds for conitnious time processes if the filtration is right continuous: $\mathcal{F}_t = \mathcal{F}_{t^+}= \bigcap_{s>t} \mathcal{F}_s$.</p>
-]]></content:encoded>
-    </item>
-    <item>
-      <title>5.1 - Axiomatic Construction of Stochastic Process</title>
-      <link>http://localhost:1313/posts/eliasa/chap5/5-1/</link>
-      <pubDate>Sat, 03 Aug 2024 16:45:46 -0700</pubDate>
-      <guid>http://localhost:1313/posts/eliasa/chap5/5-1/</guid>
-      <description>&lt;h2 id=&#34;definition-of-a-stochastic-process&#34;&gt;Definition of a stochastic process&lt;/h2&gt;
-&lt;p&gt;A stochastic process is a parameterized random variable $\{X_t\}_{t\in\mathbf{T}}$ defined on a probability space $(\Omega, \mathcal{F}, \mathbb{P})$ taking on values in $\mathbb{R}$. $\mathbf{T}$ can seemingly be any subset of $\mathbb{R}$. For any fixed $t \in \mathbf{T}$, we can define the random variable&lt;/p&gt;
-$$X_t: \Omega \rightarrow \mathbb{R}, \quad \omega \rightarrowtail X_t(\omega)$$&lt;p&gt;Thinking of a simple random walk, this means that $X_t$ is a random variable that takes in some subset of $\Omega = \{H,T\}^\mathbb{N}$ and outputs a real valued number (the sum of the first $t$ values in $\omega$): $\{\omega_1, \omega_2, \ldots \} \rightarrow \sum_{n \leq t} X(\omega_n)$&lt;/p&gt;</description>
-      <content:encoded><![CDATA[<h2 id="definition-of-a-stochastic-process">Definition of a stochastic process</h2>
+]]></content:encoded></item><item><title>5.1 - Axiomatic Construction of Stochastic Process</title><link>https://hasithv.github.io/posts/eliasa/chap5/5-1/</link><pubDate>Sat, 03 Aug 2024 16:45:46 -0700</pubDate><guid>https://hasithv.github.io/posts/eliasa/chap5/5-1/</guid><description>&lt;h2 id="definition-of-a-stochastic-process">Definition of a stochastic process&lt;/h2>
+&lt;p>A stochastic process is a parameterized random variable $\{X_t\}_{t\in\mathbf{T}}$ defined on a probability space $(\Omega, \mathcal{F}, \mathbb{P})$ taking on values in $\mathbb{R}$. $\mathbf{T}$ can seemingly be any subset of $\mathbb{R}$. For any fixed $t \in \mathbf{T}$, we can define the random variable&lt;/p>
+$$X_t: \Omega \rightarrow \mathbb{R}, \quad \omega \rightarrowtail X_t(\omega)$$&lt;p>Thinking of a simple random walk, this means that $X_t$ is a random variable that takes in some subset of $\Omega = \{H,T\}^\mathbb{N}$ and outputs a real valued number (the sum of the first $t$ values in $\omega$): $\{\omega_1, \omega_2, \ldots \} \rightarrow \sum_{n \leq t} X(\omega_n)$&lt;/p></description><content:encoded><![CDATA[<h2 id="definition-of-a-stochastic-process">Definition of a stochastic process</h2>
 <p>A stochastic process is a parameterized random variable $\{X_t\}_{t\in\mathbf{T}}$ defined on a probability space $(\Omega, \mathcal{F}, \mathbb{P})$ taking on values in $\mathbb{R}$. $\mathbf{T}$ can seemingly be any subset of $\mathbb{R}$. For any fixed $t \in \mathbf{T}$, we can define the random variable</p>
 $$X_t: \Omega \rightarrow \mathbb{R}, \quad \omega \rightarrowtail X_t(\omega)$$<p>Thinking of a simple random walk, this means that $X_t$ is a random variable that takes in some subset of $\Omega = \{H,T\}^\mathbb{N}$ and outputs a real valued number (the sum of the first $t$ values in $\omega$): $\{\omega_1, \omega_2, \ldots \} \rightarrow \sum_{n \leq t} X(\omega_n)$</p>
 <p>On the other side of the coin, for a fixed $\omega \in \Omega$, we can define a real-valued measureable function on $\mathbf{T}$ called the trajectory of $X$</p>
@@ -437,157 +369,4 @@ $$\mu_{1,\ldots,t_k}(F_1 \times \ldots \times F_k) = \mathbb{P[X_{t_1}\in F_1, \
 </p>
 $$\mu_{1,\ldots,t_k}(F_1 \times \ldots \times F_k) = \mathbb{P[X_{t_1}\in F_1, \ldots X_{t_k} \in F_k]}$$</blockquote>
 <p>Kolmogorov&rsquo;s extension theorem is very general. In fact, so general that it does not give us a very good idea of what the process actually looks like. Usually, we start with this extremely general definition and then impose stricter conditions to prove that the measure can be defined on a smaller probability space rather than $\Omega$</p>
-]]></content:encoded>
-    </item>
-    <item>
-      <title>2.2 - Symmetric monoidal preorders</title>
-      <link>http://localhost:1313/posts/fongspivakact/chap2/2-2/</link>
-      <pubDate>Fri, 02 Aug 2024 01:26:30 -0700</pubDate>
-      <guid>http://localhost:1313/posts/fongspivakact/chap2/2-2/</guid>
-      <description>&lt;h2 id=&#34;221---definition-and-first-examples&#34;&gt;2.2.1 - Definition and first examples&lt;/h2&gt;
-&lt;blockquote&gt;
-&lt;p&gt;&lt;strong&gt;Definition 2.2:&lt;/strong&gt; A &lt;em&gt;symmetric monoidal structure&lt;/em&gt; on a preoirder $(X, \leq)$ consists of&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;(i) a &lt;em&gt;monoidal unit&lt;/em&gt;, $I \in X$&lt;/li&gt;
-&lt;li&gt;(ii) a &lt;em&gt;monoidal product&lt;/em&gt; $\otimes: X \times X \rightarrow X$&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;And the monoidal product $\otimes(x_1,x_2) = x_1 \otimes x_2$ must also satisfy the following properties (assume all elements are in $X$)&lt;/p&gt;
-&lt;ul&gt;
-&lt;li&gt;(a) $x_1 \leq y_1$ and $x_2 \leq y_2 \implies x_1 \otimes x_2 \leq y_1 \otimes y_2$&lt;/li&gt;
-&lt;li&gt;(b) $I \otimes x = x \otimes I = x$&lt;/li&gt;
-&lt;li&gt;(c) associativity&lt;/li&gt;
-&lt;li&gt;(d) commutivity/symmetry&lt;/li&gt;
-&lt;/ul&gt;
-&lt;p&gt;(a) is called &lt;em&gt;monotnoicity&lt;/em&gt; and (b) is &lt;em&gt;unitality&lt;/em&gt;&lt;/p&gt;</description>
-      <content:encoded><![CDATA[<h2 id="221---definition-and-first-examples">2.2.1 - Definition and first examples</h2>
-<blockquote>
-<p><strong>Definition 2.2:</strong> A <em>symmetric monoidal structure</em> on a preoirder $(X, \leq)$ consists of</p>
-<ul>
-<li>(i) a <em>monoidal unit</em>, $I \in X$</li>
-<li>(ii) a <em>monoidal product</em> $\otimes: X \times X \rightarrow X$</li>
-</ul>
-<p>And the monoidal product $\otimes(x_1,x_2) = x_1 \otimes x_2$ must also satisfy the following properties (assume all elements are in $X$)</p>
-<ul>
-<li>(a) $x_1 \leq y_1$ and $x_2 \leq y_2 \implies x_1 \otimes x_2 \leq y_1 \otimes y_2$</li>
-<li>(b) $I \otimes x = x \otimes I = x$</li>
-<li>(c) associativity</li>
-<li>(d) commutivity/symmetry</li>
-</ul>
-<p>(a) is called <em>monotnoicity</em> and (b) is <em>unitality</em></p>
-</blockquote>
-<p><strong>Remark 2.3:</strong> replacing $=$ with $\cong$ in definition 2.2 will give us a <em>weak monoidal structure</em>.</p>
-<blockquote>
-<p><strong>Exercise 2.5:</strong> The preorder structure $(\mathbb{R}, \leq)$ and the multiplication operation $\times$ will not give us a symmetric monoidal order because of the simple counter example of $-2 \times -2 \nleq 1 \times 1$.</p>
-</blockquote>
-<blockquote>
-<p><strong>Example 2.6:</strong> A <em>monid</em> is similar to a symmetric monoidal preorder in that it consists of a set $M$, a function $*: M\times M \rightarrow M$, and an elment $e \in M$ called the <em>monid unit</em>, such that for every $m,n,p \in M$,</p>
-<ul>
-<li>$m * e = m$</li>
-<li>$e * m = m$</li>
-<li>associativity holds</li>
-</ul>
-<p>Further, if commutivity holds (which isn&rsquo;t not generally true),  then it is also called <em>commutative</em></p>
-</blockquote>
-<h2 id="222---introducing-wiring-diagrams">2.2.2 - Introducing wiring diagrams</h2>
-<p>&#x26a0;&#xfe0f; I am seeing the wiring diagrams, but I fail to understand why they are any different from the Hasse diagrams we&rsquo;ve seen previously.</p>
-<p>Essentially, wiring diagrams seem to be a way to encode information about symmetric monoidal structures. The basic rules built up so far are as follows:</p>
-<ul>
-<li>A wire without a label, or with the label of the monoidal unit, is equivalent to nothing</li>
-<li>Otherwise, a wire labeled with an element represents that element (&#x26a0;&#xfe0f; this could be wrong)</li>
-<li>Two parallel wires represent the monoidal product of those elements</li>
-<li>Placing a $\leq$ block between two $x,y$ wires indicates that $x \leq y$</li>
-</ul>
-<p>Thinking back to the conditions for a symmetric monoidal structure, we find that</p>
-<ol>
-<li>
-<p>Transitivity allows us to combine wiring diagrams left to right
-<figure class="align-center ">
-    <img loading="lazy" src="./images/transitivitypt1.png#center" width="400px"/> 
-</figure>
-</p>
-</li>
-<li>
-<p>Monotonicity is represented as being able to combine wiring diagrams top to bottom
-<figure class="align-center ">
-    <img loading="lazy" src="./images/monotonicity.png#center" width="400px"/> 
-</figure>
-</p>
-</li>
-<li>
-<p>A monoidal product with a monoidal unit and another element gives us the element again, because the monoidal unit is equivalent to nothing (reflexivity)</p>
-</li>
-<li>
-<p>Associativity means we can &ldquo;wiggle&rdquo; around parallel wires
-<figure class="align-center ">
-    <img loading="lazy" src="./images/associativity.png#center" width="400px"/> 
-</figure>
-</p>
-</li>
-<li>
-<p>Commutivity means we can cross wires
-<figure class="align-center ">
-    <img loading="lazy" src="./images/commutivity.png#center" width="400px"/> 
-</figure>
-</p>
-</li>
-</ol>
-<p>It is intuitive to see how these wiring diagrams can be used to prove statements. In fact, the above images are trivial proofs. Take a look at the following exercise</p>
-<blockquote>
-<p><strong>Exercise 2.20:</strong>
-Prove&ndash;given $t \leq v+w$, $w+u \leq x+z$, and  $v+x \leq y$&ndash;that $t+u \leq y+z$.</p>
-<p>ALgebraically, we proceed like so:
-</p>
-$$\begin{align} 
-    t + u &\leq (v+w) + u \\
-    &\leq v + (w+u) \\
-    &\leq v + (x+z) \\
-    &\leq (v + x) + z \\
-    &\leq y + z \\
-\end{align}$$<p>
-and the wiring diagram would look like
-<figure class="align-center ">
-    <img loading="lazy" src="./images/wiringex.png#center"
-         alt="The squares are the $\leq$ blocks" width="400px"/> <figcaption>
-            <p>The squares are the $\leq$ blocks</p>
-        </figcaption>
-</figure>
-</p>
-</blockquote>
-<h2 id="223---applied-examples">2.2.3 - Applied examples</h2>
-<p>While this section did solidify some concepts. It wasn&rsquo;t too important. Although, it did carry two useful examples: discarding and splitting.</p>
-<p>With discarding, if a symmetric monoidal structure also satisfies $x \leq I$ for every $x \in X$, then it is possible to terminate any wire:
-<figure class="align-center ">
-    <img loading="lazy" src="./images/discard.png#center" width="300px"/> 
-</figure>
-</p>
-<p>And if instead have a property like $x \leq x + x$, then we can split any wire:
-<figure class="align-center ">
-    <img loading="lazy" src="./images/splitting.png#center" width="300px"/> 
-</figure>
-</p>
-<h2 id="224---abstract-examples">2.2.4 - Abstract examples</h2>
-<p>Again, after a skim through, this section did not seem critical.</p>
-<h2 id="225---monoidal-montone-maps">2.2.5 - Monoidal montone maps</h2>
-<p>We begin with recalling that for any preorder $(X,\leq)$ we have an induced equivalence relation $\cong$ on $X$ where two elements $x \cong x' \iff x \leq x$ and $x' \leq x$</p>
-<blockquote>
-<p><strong>Definition 2.41:</strong> $\mathcal{P} = (P, \leq_P, I_P, \otimes_P)$ and $\mathcal{Q} = (Q, \leq_Q, I_Q, \otimes_Q)$ be monoidal preorders. A <strong>monoidal monotone</strong> from $\mathcal{P}$ to $\mathcal{Q}$ is a monotone map $f: (P, \leq_P) \rightarrow (Q, \leq_Q)$ which satisfies</p>
-<ul>
-<li>(a) $I_Q \leq_Q f(I_P)$</li>
-<li>(b) $f(p_1) \otimes_Q f(p_1 \otimes_P p_2)$
-for all $p_1,p_2 \in P$.</li>
-</ul>
-<p>Additionally, $f$ is a <em>strong monoidal monotone</em> if it satisfies</p>
-<ul>
-<li>(a&rsquo;) $I_Q \cong f(I_P)$</li>
-<li>(b&rsquo;) $f(p_1) \otimes_Q f(p_1 \otimes_P p_2) \cong f(p_1) \otimes_Q f(p_2)$
-And it is called a <em>strict monoidal monotone</em> if it satisfies</li>
-<li>(a&rsquo;&rsquo;) $I_Q = f(I_P)$</li>
-<li>(b&rsquo;&rsquo;) $f(p_1) \otimes_Q f(p_1 \otimes_P p_2) = f(p_1) \otimes_Q f(p_2)$</li>
-</ul>
-</blockquote>
-<p>Monoidal monotones are said to be examples of <em>monoidal functors</em> in category theory.</p>
-<p>The exercises for this section seem a little easy, so I will be skipping them for now, returning to them if I get confused on the defnitions of monoidal monotones.</p>
-]]></content:encoded>
-    </item>
-  </channel>
-</rss>
+]]></content:encoded></item></channel></rss>

@@ -1,10 +1,20 @@
-<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
 <script>
-  MathJax = {
+  window.MathJax = {
     tex: {
-      displayMath: [['\\[', '\\]'], ['$$', '$$']],  // block
-      inlineMath: [['\\(', '\\)'], ['$','$']]                  // inline
+      displayMath: [['\\[', '\\]'], ['$$', '$$']],
+      inlineMath: [['\\(', '\\)'], ['$', '$']]
+    },
+    startup: {
+      pageReady: function () {
+        return MathJax.startup.defaultPageReady().then(function () {
+          document.querySelectorAll('.post-content mjx-container[display="true"]').forEach(function (equation) {
+            equation.setAttribute('tabindex', '0');
+            equation.setAttribute('role', 'region');
+            equation.setAttribute('aria-label', 'Equation; scroll horizontally if needed');
+          });
+        });
+      }
     }
   };
 </script>
-
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>

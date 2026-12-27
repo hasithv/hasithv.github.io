@@ -1,4 +1,6 @@
 +++
+notebook = "Flow Matching and Diffusion Models"
+
 title = 'Introduction to Flow Matching and Diffusion Models'
 date = 2025-09-16T19:54:25-05:00
 tags = ["diffusion", "stochastics", "probability"]

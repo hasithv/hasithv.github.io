@@ -1,4 +1,6 @@
 +++
+notebook = "Applied Stochastic Analysis"
+
 tags = ["stochastics", "probability","lecture"]
 title = '5.1 - Axiomatic Construction of Stochastic Process'
 author = "Hasith Vattikuti"

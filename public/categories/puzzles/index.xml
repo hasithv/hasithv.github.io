@@ -1,23 +1,7 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
-  <channel>
-    <title>Puzzles on HasithAlted</title>
-    <link>http://localhost:1313/categories/puzzles/</link>
-    <description>Recent content in Puzzles on HasithAlted</description>
-    <generator>Hugo -- 0.152.2</generator>
-    <language>en-us</language>
-    <lastBuildDate>Tue, 31 Dec 2024 12:33:33 -0500</lastBuildDate>
-    <atom:link href="http://localhost:1313/categories/puzzles/index.xml" rel="self" type="application/rss+xml" />
-    <item>
-      <title>A Clock Hand Puzzle</title>
-      <link>http://localhost:1313/posts/24-12-31-aclockhandpuzzle/</link>
-      <pubDate>Tue, 31 Dec 2024 12:33:33 -0500</pubDate>
-      <guid>http://localhost:1313/posts/24-12-31-aclockhandpuzzle/</guid>
-      <description>&lt;p&gt;I used to not like analog clocks because they unecessarily made it harder to tell time in a world where digital clocks are a reality. Now, I appreciate them a lot more for all the mathematical fun that they present.&lt;/p&gt;
-&lt;p&gt;So, here&amp;rsquo;s a very simple puzzle I thought of while looking at one.&lt;/p&gt;
-&lt;h2 id=&#34;the-puzzle&#34;&gt;The Puzzle&lt;/h2&gt;
-&lt;p&gt;It is 3:00 right now on an analog clock. How much longer do I have to wait to see the minute and the hour hands cross each other?&lt;/p&gt;</description>
-      <content:encoded><![CDATA[<p>I used to not like analog clocks because they unecessarily made it harder to tell time in a world where digital clocks are a reality. Now, I appreciate them a lot more for all the mathematical fun that they present.</p>
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel><title>Puzzles on HasithAlted</title><link>https://hasithv.github.io/categories/puzzles/</link><description>Recent content in Puzzles on HasithAlted</description><generator>Hugo -- 0.147.0</generator><language>en-us</language><lastBuildDate>Tue, 31 Dec 2024 12:33:33 -0500</lastBuildDate><atom:link href="https://hasithv.github.io/categories/puzzles/index.xml" rel="self" type="application/rss+xml"/><item><title>A Clock Hand Puzzle</title><link>https://hasithv.github.io/posts/24-12-31-aclockhandpuzzle/</link><pubDate>Tue, 31 Dec 2024 12:33:33 -0500</pubDate><guid>https://hasithv.github.io/posts/24-12-31-aclockhandpuzzle/</guid><description>&lt;p>I used to not like analog clocks because they unecessarily made it harder to tell time in a world where digital clocks are a reality. Now, I appreciate them a lot more for all the mathematical fun that they present.&lt;/p>
+&lt;p>So, here&amp;rsquo;s a very simple puzzle I thought of while looking at one.&lt;/p>
+&lt;h2 id="the-puzzle">The Puzzle&lt;/h2>
+&lt;p>It is 3:00 right now on an analog clock. How much longer do I have to wait to see the minute and the hour hands cross each other?&lt;/p></description><content:encoded><![CDATA[<p>I used to not like analog clocks because they unecessarily made it harder to tell time in a world where digital clocks are a reality. Now, I appreciate them a lot more for all the mathematical fun that they present.</p>
 <p>So, here&rsquo;s a very simple puzzle I thought of while looking at one.</p>
 <h2 id="the-puzzle">The Puzzle</h2>
 <p>It is 3:00 right now on an analog clock. How much longer do I have to wait to see the minute and the hour hands cross each other?</p>
@@ -37,42 +21,25 @@ $$
     x &= 180/11 
 \end{align}
 $$$$\implies x = 16.\overline{36}$$<p>Thus, we will see them cross for the first time at 3:16, which makes sense!</p>
-]]></content:encoded>
-    </item>
-    <item>
-      <title>A Simple Boarding Puzzle</title>
-      <link>http://localhost:1313/posts/24-01-11-asimpleboardingpuzzle/</link>
-      <pubDate>Mon, 12 Aug 2024 00:00:38 -0500</pubDate>
-      <guid>http://localhost:1313/posts/24-01-11-asimpleboardingpuzzle/</guid>
-      <description>&lt;h2 id=&#34;the-puzzle&#34;&gt;The Puzzle&lt;/h2&gt;
-&lt;p&gt;&lt;em&gt;Inspired by true events&lt;/em&gt;&lt;/p&gt;
-&lt;p&gt;Alice is assigned to be the 56th passenger to board a full plane with 60 seats. However, a panic causes all the passengers&amp;ndash;including Alice&amp;ndash;to arrange themselves radomly in line to board.&lt;/p&gt;
-&lt;p&gt;As Alice was originally 56th, she decides that she would be happy as long as passengers with the assigned spots 57, 58, 59, and 60 are not in front of her. What is the probability that Alice will be happy?&lt;/p&gt;</description>
-      <content:encoded><![CDATA[<h2 id="the-puzzle">The Puzzle</h2>
+]]></content:encoded></item><item><title>A Simple Boarding Puzzle</title><link>https://hasithv.github.io/posts/24-01-11-asimpleboardingpuzzle/</link><pubDate>Mon, 12 Aug 2024 00:00:38 -0500</pubDate><guid>https://hasithv.github.io/posts/24-01-11-asimpleboardingpuzzle/</guid><description>&lt;h2 id="the-puzzle">The Puzzle&lt;/h2>
+&lt;p>&lt;em>Inspired by true events&lt;/em>&lt;/p>
+&lt;p>Alice is assigned to be the 56th passenger to board a full plane with 60 seats. However, a panic causes all the passengers&amp;ndash;including Alice&amp;ndash;to arrange themselves radomly in line to board.&lt;/p>
+&lt;p>As Alice was originally 56th, she decides that she would be happy as long as passengers with the assigned spots 57, 58, 59, and 60 are not in front of her. What is the probability that Alice will be happy?&lt;/p></description><content:encoded><![CDATA[<h2 id="the-puzzle">The Puzzle</h2>
 <p><em>Inspired by true events</em></p>
 <p>Alice is assigned to be the 56th passenger to board a full plane with 60 seats. However, a panic causes all the passengers&ndash;including Alice&ndash;to arrange themselves radomly in line to board.</p>
 <p>As Alice was originally 56th, she decides that she would be happy as long as passengers with the assigned spots 57, 58, 59, and 60 are not in front of her. What is the probability that Alice will be happy?</p>
 <h2 id="solution">Solution</h2>
 <p>The only passengers we need to consider are Alice and passengers 57, 58, 59, and 60&ndash;since for each arrangement of these 5 passengers, there is an equal amount of ways to arrange all other 55 passengers.</p>
 <p>Thus, the probability will simply the number of ways we can arrange these 5 passengers such that Alice is in front of passengers 57, 58, 59, and 60 divided by the total number of ways to arrange these 5 passengers:</p>
-$$ 4!/5! = 1/5$$]]></content:encoded>
-    </item>
-    <item>
-      <title>That&#39;s not how Probability Works!</title>
-      <link>http://localhost:1313/posts/24-07-29-nothowprobabilityworks/</link>
-      <pubDate>Tue, 30 Jul 2024 00:07:20 -0700</pubDate>
-      <guid>http://localhost:1313/posts/24-07-29-nothowprobabilityworks/</guid>
-      <description>&lt;p&gt;I was recently doing a probability puzzle that I can&amp;rsquo;t quite remember the context of, but I came across the answer that the probability would be
-&lt;/p&gt;
-$$\mathbb{P}(X) = n p^n \; \quad \forall \: n\in\mathbb{N}, p \in [0,1].$$&lt;p&gt;But this is obviously wrong! Plug in $p=.9, n=2$, and you get that $\mathbb{P}(X) = 1.62$. Thaat&amp;rsquo;s not how probability works! However, for $p=0.5$, $\mathbb{P}(X)$ will remain $\leq 1$ for all $n \in \mathbb{N}$. So, somewhere in the interval $(0.5,0.9)$, we reach a critical value where any $p$ greater than that will result in a probability greater than one, and any value less than it will be a bit more reasonable.&lt;/p&gt;</description>
-      <content:encoded><![CDATA[<p>I was recently doing a probability puzzle that I can&rsquo;t quite remember the context of, but I came across the answer that the probability would be
+$$ 4!/5! = 1/5$$]]></content:encoded></item><item><title>That's not how Probability Works!</title><link>https://hasithv.github.io/posts/24-07-29-nothowprobabilityworks/</link><pubDate>Tue, 30 Jul 2024 00:07:20 -0700</pubDate><guid>https://hasithv.github.io/posts/24-07-29-nothowprobabilityworks/</guid><description>&lt;p>I was recently doing a probability puzzle that I can&amp;rsquo;t quite remember the context of, but I came across the answer that the probability would be
+&lt;/p>
+$$\mathbb{P}(X) = n p^n \; \quad \forall \: n\in\mathbb{N}, p \in [0,1].$$&lt;p>But this is obviously wrong! Plug in $p=.9, n=2$, and you get that $\mathbb{P}(X) = 1.62$. Thaat&amp;rsquo;s not how probability works! However, for $p=0.5$, $\mathbb{P}(X)$ will remain $\leq 1$ for all $n \in \mathbb{N}$. So, somewhere in the interval $(0.5,0.9)$, we reach a critical value where any $p$ greater than that will result in a probability greater than one, and any value less than it will be a bit more reasonable.&lt;/p></description><content:encoded><![CDATA[<p>I was recently doing a probability puzzle that I can&rsquo;t quite remember the context of, but I came across the answer that the probability would be
 </p>
 $$\mathbb{P}(X) = n p^n \; \quad \forall \: n\in\mathbb{N}, p \in [0,1].$$<p>But this is obviously wrong! Plug in $p=.9, n=2$, and you get that $\mathbb{P}(X) = 1.62$. Thaat&rsquo;s not how probability works! However, for $p=0.5$, $\mathbb{P}(X)$ will remain $\leq 1$ for all $n \in \mathbb{N}$. So, somewhere in the interval $(0.5,0.9)$, we reach a critical value where any $p$ greater than that will result in a probability greater than one, and any value less than it will be a bit more reasonable.</p>
 <p>So, what is this critical value that will help me save face?</p>
 <p>Well, the question we are trying to answer, phrased a bit more formally, is:</p>
 <blockquote>
-<p>find the largest $p \in [0,1]$ such that $np^n \leq 1$ for all $n \in \mathbb{N}.$</p>
-</blockquote>
+<p>find the largest $p \in [0,1]$ such that $np^n \leq 1$ for all $n \in \mathbb{N}.$</p></blockquote>
 <p>First, we rephrase the problem by stating
 </p>
 $$np^n \leq 1 \iff p^n \leq \frac{1}{n}.$$<p>Visually, this means that the exponential graph of $f_p(n) = p^n$ can never go above $g_p(n) = \frac{1}{n}$ for some fixed $p$. From this, we can deduce that the critical value of $p$, which we will denote as $p_0$, will satisfy the following relation:</p>
@@ -90,8 +57,7 @@ g_p(t)
 the critical $p_0$ value will be such that
 </p>
 $$F_{p_0}(t_0) = G_{p_0}(t_0),\text{ and } \dot{F}_{p_0}(t_0) = \lambda \dot{G}_{p_0}(t_0)$$<p>
-for some $\lambda \in \mathbb{R}, t_0 \in \mathbb{R}^+$. In other words, their velocities will point in the same direction (and, perhaps more intuitively, the outward normals of each curve will be parallel, so the graphs &lsquo;kiss&rsquo; at some $t_0$ with the choice of $p_0$).</p>
-</blockquote>
+for some $\lambda \in \mathbb{R}, t_0 \in \mathbb{R}^+$. In other words, their velocities will point in the same direction (and, perhaps more intuitively, the outward normals of each curve will be parallel, so the graphs &lsquo;kiss&rsquo; at some $t_0$ with the choice of $p_0$).</p></blockquote>
 <p>Now, we have a fairly simple problem to solve. Because the $x$ component of $F$ and $G$ are always equal, we immediately find that $\lambda = 1$ for their time derivatives to be equal to each other. Now, that leads us to solve for a $p_0$ and $n$ such that
 </p>
 $$
@@ -119,7 +85,4 @@ $$<p>
 which I cannot solve, but Desmos tells me that $p_0 \approx 0.6922$ and $t_0 \approx 2.7181$.</p>
 <p>Thus, my answer would have been reasonable in <em>some</em> convoluted scenario in which $p < 0.6922$.</p>
 <p>(This answer, too, is not totally right! This is because there may be a larger $p$ value that satisfies $np^n \leq 1$ for $n \in \mathbb{N}$ but <em>not</em> for $n\in \mathbb{R}^+$. We solved for the $n \in \mathbb{R}^+$ case, which would technically give us a lower bound for $p_0$. Taking this into consideration, our $p_0$ value would really be $p_0 \approx 0.6934$)</p>
-]]></content:encoded>
-    </item>
-  </channel>
-</rss>
+]]></content:encoded></item></channel></rss>

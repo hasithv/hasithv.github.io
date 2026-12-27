@@ -39,3 +39,22 @@ $$
 
 ## Images
 {{< figure src="./images/playrate.svg" width="400px" align="center" caption="">}}
+
+
+## Post thumbnails
+
+Post lists automatically use the first image in the rendered post (Markdown images, HTML images, and Hugo figure shortcodes all work). Posts without images have no thumbnail. Thumbnails do not change images inside the article.
+
+Set these options in the post's existing `+++` front matter:
+
+```toml
+# Choose a specific image, relative to the post bundle:
+thumbnail = "images/trainloss.png"
+```
+
+```toml
+# Disable the thumbnail for this post:
+thumbnail = false
+```
+
+Omit `thumbnail` to use the first image automatically. Site-relative paths such as `/images/example.png` and full HTTPS image URLs also work.

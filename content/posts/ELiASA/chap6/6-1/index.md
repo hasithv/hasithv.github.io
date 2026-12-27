@@ -1,4 +1,6 @@
 +++
+notebook = "Applied Stochastic Analysis"
+
 tags = ["stochastics", "lecture"]
 title = '6.1 - The Diffusion Limit of Random Walks'
 author = "Hasith Vattikuti"

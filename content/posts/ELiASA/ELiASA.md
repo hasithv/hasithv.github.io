@@ -1,4 +1,6 @@
 +++
+notebook = "Applied Stochastic Analysis"
+
 categories = ["notes"]
 tags = ["stochastics", "probability"]
 title = 'Applied Stochastic Analysis'

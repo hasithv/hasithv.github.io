@@ -1,4 +1,6 @@
 +++
+notebook = "Flow Matching and Diffusion Models"
+
 title = 'Lecture 2 - Constructing the Training Target'
 date = 2025-09-22T17:48:55-05:00
 tags = ["diffusion", "stochastics", "probability"]

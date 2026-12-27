@@ -1,0 +1,26 @@
+{{- $src := "" -}}
+{{- $setting := .Params.thumbnail -}}
+{{- if ne $setting false -}}
+  {{- if and $setting (ne $setting true) -}}
+    {{- $src = $setting -}}
+  {{- else -}}
+    {{- with findRE `(?is)<img\b[^>]*\bsrc\s*=\s*["'][^"']+["']` .Content 1 -}}
+      {{- $src = replaceRE `(?is).*\bsrc\s*=\s*["']([^"']+)["']$` "$1" (index . 0) | htmlUnescape -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- with $src -}}
+  {{- $path := strings.TrimPrefix "./" (replaceRE `[?#].*$` "" .) -}}
+  {{- with $.Resources.GetMatch $path -}}
+    {{- if in (slice "jpeg" "png" "webp") .MediaType.SubType -}}
+      {{- $src = (.Resize "320x webp q80").RelPermalink -}}
+    {{- else -}}
+      {{- $src = .RelPermalink -}}
+    {{- end -}}
+  {{- else -}}
+    {{- if not (or (hasPrefix $src "/") (findRE `^[a-zA-Z][a-zA-Z0-9+.-]*:` $src)) -}}
+      {{- $src = printf "%s%s" $.RelPermalink $path -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $src -}}

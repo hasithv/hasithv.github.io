@@ -1,4 +1,6 @@
 +++
+notebook = "Flow Matching and Diffusion Models"
+
 title = 'Lecture 3 - Flow Matching and Score Matching'
 date = 2025-12-22T05:52:20+05:30
 tags = ["diffusion", "stochastics", "probability"]

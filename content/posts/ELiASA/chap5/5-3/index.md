@@ -1,4 +1,6 @@
 +++
+notebook = "Applied Stochastic Analysis"
+
 tags = ["stochastics", "probability","lecture"]
 title = '5.3 - Markov Processes'
 author = "Hasith Vattikuti"

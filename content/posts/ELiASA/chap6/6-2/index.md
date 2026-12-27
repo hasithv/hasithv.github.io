@@ -1,4 +1,6 @@
 +++
+notebook = "Applied Stochastic Analysis"
+
 tags = ["stochastics","lecture"]
 title = '6.2 - The Invariance Principle'
 author = "Hasith Vattikuti"
