@@ -1,7 +1,7 @@
 {{ define "main" }}
 {{ $posts := where (where site.RegularPages "Section" "posts") "Params.notebook" "eq" nil }}
 {{ $posts = where $posts "Params.hiddenInHomeList" "ne" true }}
-<div class="home-spread">
+<div class="home-spread book-opening">
 <section class="home-margin">
 {{ partial "home_info.html" . }}
 </section>
