@@ -7,7 +7,6 @@ tags = ["physics", "gravitational waves", "interferometry", "AI"]
 draft = false
 showtoc = true
 math = true
-summary = "Using AI and numerical simulations to understand the Zoo Broadband detector, simplify its optical network, and explore asymmetric beam designs."
 thumbnail = "assets/zoo-layout.svg"
 +++
 

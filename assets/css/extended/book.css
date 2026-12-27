@@ -188,7 +188,7 @@ summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 .home-portrait { display: block; width: 176px; height: auto; border-radius: 3px; margin: 0 0 18px; }
 @media (max-width: 600px) { .home-portrait { width: 136px; float: right; margin: 0 0 16px 20px; } }
 
-/* An opening page above an asymmetrical pair of reading columns. */
+/* An opening page above a vertical list of writing. */
 .home-main:has(.book-opening) { max-width: 960px; }
 .book-opening { display: block; }
 .book-opening .home-margin { border: none; padding: 0; }
@@ -198,16 +198,11 @@ summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 .book-opening .home-info .entry-header h1 { font-size: 48px; }
 .book-opening .home-info .entry-content { grid-column: 1; grid-row: 2; font-size: 20px; line-height: 1.5; margin: 12px 0; }
 .book-opening .home-info .entry-footer { grid-column: 1; grid-row: 3; }
-.book-opening .writing-desk { display: grid; grid-template-columns: minmax(0,1.25fr) minmax(0,1fr); gap: 0 34px; border-top: 3px double var(--border); padding-top: 16px; }
-.book-opening .contents-heading { grid-column: 1 / -1; margin-bottom: 14px; }
-.book-opening .lead-essay { border-bottom: none; padding-top: 0; }
-.book-opening .lead-essay h2 { font-size: 35px; line-height: 1.12; }
-.book-opening .lead-thumbnail { float: none; width: 160px; height: 100px; margin: 16px 0; }
-.book-opening .lead-summary { font-size: 20px; }
-.book-opening .home-recent { margin-top: 0; padding-left: 28px; border-left: 1px solid var(--border); }
-.book-opening .home-recent .shelf-entry h3 { font-size: 23px; }
-.book-opening .shelf-thumbnail { width: 58px; height: 44px; }
-.book-opening .home-recent .shelf-entry { padding: 14px 0; }
+.book-opening .writing-desk { display: block; border-top: 3px double var(--border); padding-top: 16px; }
+.book-opening .contents-heading { margin-bottom: 4px; }
+.home-writing-list .shelf-entry { padding: 18px 0; }
+.home-writing-list .shelf-entry h2 { font-size: 28px; line-height: 1.2; margin-bottom: 8px; }
+.book-opening .shelf-thumbnail { width: 88px; height: 66px; }
 @media (max-width: 600px) {
  .book-opening .home-info { grid-template-columns: minmax(0,1fr) 100px; gap: 0 18px; margin-bottom: 24px; }
  .book-opening .home-portrait { width: 100px; grid-row: 1; margin: 0; }
@@ -215,9 +210,9 @@ summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
  .book-opening .home-info .entry-header h1 { font-size: 42px; }
  .book-opening .home-info .entry-content { grid-column: 1 / -1; font-size: 19px; }
  .book-opening .home-info .entry-footer { grid-column: 1 / -1; }
- .book-opening .writing-desk { grid-template-columns: 1fr; margin-top: 0; }
- .book-opening .home-recent { border-left: none; border-top: 1px solid var(--border); padding: 18px 0 0; margin-top: 18px; }
- .book-opening .lead-thumbnail { float: right; width: 100px; height: 76px; margin: 4px 0 10px 16px; }
+ .book-opening .writing-desk { margin-top: 0; }
+ .home-writing-list .shelf-entry h2 { font-size: 25px; }
+ .book-opening .shelf-thumbnail { width: 72px; height: 54px; }
 }
 
 /* Align the portrait with the prose rather than the greeting. */
