@@ -212,12 +212,11 @@ body:has(.home-main) #menu { font-size: 16px; gap: 20px; }
 .book-opening .shelf-thumbnail { width: 72px; height: 54px; margin-bottom: 0; }
 @media (max-width: 600px) {
  .home-main:has(.book-opening) { padding-top: 20px; }
- .book-opening .home-info { grid-template-columns: minmax(0,1fr) 96px; gap: 0 18px; margin-bottom: 20px; }
- .book-opening .home-info .entry-header { grid-column: 1; align-self: center; }
+ .book-opening .home-info { display: block; margin-bottom: 20px; }
+ .book-opening .home-info .entry-header { text-align: left; }
  .book-opening .home-info .entry-header h1 { font-size: 34px; }
- .book-opening .home-portrait { width: 96px; grid-row: 1; margin: 0; }
- .book-opening .home-info .entry-content { grid-column: 1 / -1; text-align: left; }
- .book-opening .home-info .entry-footer { grid-column: 1 / -1; }
+ .book-opening .home-portrait { width: 120px; margin: 0 0 16px; float: none; }
+ .book-opening .home-info .entry-content { text-align: left; }
  .book-opening .writing-desk { margin-top: 0; }
  .home-writing-list .shelf-entry h2 { font-size: 22px; }
  .book-opening .shelf-thumbnail { width: 64px; height: 48px; }
@@ -292,3 +291,33 @@ body:has(.home-main) #menu { font-size: 16px; gap: 20px; }
 @media (max-width: 520px) { .post-content .figure-pair-images { grid-template-columns: 1fr; } }
 
 .post-content figure > figcaption { font-weight: 400; }
+
+/* A botanical endpiece, like the closing illustration in a book. */
+.forest-footer {
+  width: 100%;
+  max-width: none;
+  margin: 28px 0 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.forest-canopy {
+  display: block;
+  width: calc(100% + 120px);
+  max-width: none;
+  height: auto;
+  margin: 0 0 0 -60px;
+  opacity: .85;
+}
+.forest-footer + .footer {
+  max-width: 768px;
+  margin: 0 auto;
+  padding: 12px 24px 20px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.dark .forest-canopy { opacity: .72; filter: brightness(1.2) saturate(.9); }
+@media (max-width: 600px) {
+  .forest-footer { margin-top: 20px; }
+  .forest-canopy { width: 840px; margin-left: calc((100% - 840px) / 2); }
+  .forest-footer + .footer { padding: 12px 22px 20px; font-size: 13px; }
+}

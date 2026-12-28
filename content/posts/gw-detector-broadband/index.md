@@ -2,8 +2,8 @@
 title = "Understanding and Improving Gravitational-Wave Detectors with AI"
 date = 2026-12-27T00:00:00-06:00
 author = "Hasith Vattikuti"
-categories = ["Research"]
-tags = ["physics", "gravitational waves", "interferometry", "AI"]
+categories = ["Projects"]
+tags = ["physics", "AI"]
 draft = false
 showtoc = true
 math = true

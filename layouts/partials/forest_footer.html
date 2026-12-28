@@ -1,0 +1,6 @@
+{{- with resources.Get "images/redwood-forest-watercolor-green.png" -}}
+{{- $forest := .Resize "1600x webp q90" -}}
+<div class="forest-footer" aria-hidden="true">
+    <img class="forest-canopy" src="{{ $forest.RelPermalink }}" width="{{ $forest.Width }}" height="{{ $forest.Height }}" alt="" loading="lazy" decoding="async">
+</div>
+{{- end -}}
