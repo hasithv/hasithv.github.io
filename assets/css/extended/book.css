@@ -57,6 +57,9 @@ body, .list { background: var(--theme); }
 body { font-family: 'EB Garamond', Georgia, serif; font-size: 21px; line-height: 1.65; }
 .nav { border-bottom: 1px solid var(--border); margin-top: 8px; padding-bottom: 6px; }
 .logo a { font-size: 26px; font-weight: 500; letter-spacing: -.5px; }
+/* Match H’s measured painted bounds at 2× display density (16.5px at 24px).
+   The cone occupies PNG rows 19–489; compensate for its clear padding. */
+.logo a img { width: .74735em; height: .74735em; vertical-align: -.05295em; margin-inline-end: 0px; border-radius: 0; transform: none; }
 #menu { font-size: 18px; gap: 24px; }
 #menu li + li { margin-inline-start: 0; }
 #menu .active { font-weight: 500; border-bottom-color: var(--accent); }
@@ -315,7 +318,9 @@ body:has(.home-main) #menu { font-size: 16px; gap: 20px; }
   font-size: 14px;
   line-height: 1.6;
 }
-.dark .forest-canopy { opacity: .72; filter: brightness(1.2) saturate(.9); }
+.forest-canopy--twilight { display: none; opacity: 1; }
+.dark .forest-canopy--day { display: none; }
+.dark .forest-canopy--twilight { display: block; }
 @media (max-width: 600px) {
   .forest-footer { margin-top: 20px; }
   .forest-canopy { width: 840px; margin-left: calc((100% - 840px) / 2); }

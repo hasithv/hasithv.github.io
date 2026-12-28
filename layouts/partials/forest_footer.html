@@ -1,6 +1,8 @@
 {{- with resources.Get "images/redwood-forest-watercolor-green.png" -}}
 {{- $forest := .Resize "1600x webp q90" -}}
+{{- $twilight := (resources.Get "images/redwood-forest-watercolor-twilight-v2.png").Resize "1600x webp q90" -}}
 <div class="forest-footer" aria-hidden="true">
-    <img class="forest-canopy" src="{{ $forest.RelPermalink }}" width="{{ $forest.Width }}" height="{{ $forest.Height }}" alt="" loading="lazy" decoding="async">
+    <img class="forest-canopy forest-canopy--day" src="{{ $forest.RelPermalink }}" width="{{ $forest.Width }}" height="{{ $forest.Height }}" alt="" loading="lazy" decoding="async">
+    <img class="forest-canopy forest-canopy--twilight" src="{{ $twilight.RelPermalink }}" width="{{ $twilight.Width }}" height="{{ $twilight.Height }}" alt="" loading="lazy" decoding="async">
 </div>
 {{- end -}}
