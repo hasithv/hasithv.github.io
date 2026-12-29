@@ -7,7 +7,8 @@ Created with the built-in image_gen tool. This version sits between the detailed
 Exports:
 
 - `static/redwood-cone-logo.png`: transparent 512px logo.
-- `static/favicon-16x16.png`, `static/favicon-32x32.png`, `static/favicon-48x48.png`: browser icons.
+- `static/favicon.svg`: existing cone embedded in a flat `#f7f3e9` rounded square (18% corner radius, 4% inset), built deterministically by the export script.
+- `static/favicon-16x16.png`, `static/favicon-32x32.png`, `static/favicon-48x48.png`: matching browser icons with transparent outer corners.
 - `static/favicon.ico`: embedded 16px, 32px and 48px PNGs.
 - `static/apple-touch-icon.png`: 180px icon on ivory.
 - `static/safari-pinned-tab.svg`: simplified monochrome cone silhouette for Safari.

@@ -6,55 +6,114 @@
 <p>Even when I started working at TogetherAI to learn more about systems research, I&rsquo;ve encountered just how crucial a fast verification loop was while optimizing SciML models with <a href="https://arxiv.org/abs/2611.14681v1">Together Compiler</a>, as well as in my day-to-day work, where I found that simulating model deployments can unlock new axes of scaling in designing new routing policies, schedulers, deployment configurations, etc. And I&rsquo;m definitely not the only person who has realized this! After all, AI&rsquo;s success in code and math is almost entirely credited to the existence of compilers and Lean, which allow for fast verification of LLM output.</p>
 <p>However, I&rsquo;ve always felt that physics has been underrepresented on the stage of fields that AI excels at. One reason for this is that, at its heart, physics is an experimental field whose progress is ultimately measured by agreement between theory and nature. Nothing can, and definitely should not, sidestep this philosophy. Yet, much can still be learned by treating numerical simulations as our laboratory, and I conjecture that what&rsquo;s quick-to-verify and entirely virtual can be tokenmaxxed by LLMs.</p>
 <h2 id="gravitational-wave-detectors">Gravitational Wave Detectors</h2>
-<p>One idea for an AI + Physics proving ground came to me at a <a href="https://neurips.cc/virtual/2026/loc/sydney/workshop/137492">NeurIPS workshop talk</a>, where <a href="https://mariokrenn.wordpress.com/">Mario Krenn</a> with the <a href="https://www.ligo.caltech.edu/">LIGO</a> team presented a <a href="https://github.com/artificial-scientist-lab/GWDetectorZoo">zoo</a> of interesting ML-generated gravitational wave (GW) detector designs that often outperformed human-generated baselines in simulation. The presenter pointed out one particular design that his team found perplexing.</p>
+<p>One idea for an AI + Physics proving ground came to me at a <a href="https://neurips.cc/virtual/2026/loc/sydney/workshop/137492">NeurIPS workshop talk</a>, where <a href="https://mariokrenn.wordpress.com/">Mario Krenn</a> with the <a href="https://www.ligo.caltech.edu/">LIGO</a> team presented a <a href="https://github.com/artificial-scientist-lab/GWDetectorZoo">zoo</a> of interesting ML-generated gravitational wave (GW) detector designs that often outperformed human-generated baselines in simulation.</p>
+<p>For some background before we look at ML designs, human-designed GW detectors are typically laid out in a fairly simple manner as shown in the following figure (ignoring the incredible experimental efforts to actually realize all the fine details):</p>
 <figure>
-    <img loading="lazy" src="assets/zoo-layout.svg"
-         alt="Zoo Broadband with M6 between the two arms and the filter network" width="520"/> <figcaption>
-            <p>Our two-pump reconstruction of Zoo Broadband. M6 sits between the two 4 km arms and the 3 km filter network. S marks the squeezed input. Adapted from <a href="https://doi.org/10.1103/PhysRevX.15.021012">Krenn, Drori &amp; Adhikari, Fig. 4(a)</a></p>
+    <img loading="lazy" src="assets/michelson-readout.svg"
+         alt="A Michelson interferometer with a dark output and with a passing gravitational wave" width="620"/> <figcaption>
+            <p>Figure 1. In a simple Michelson interferometer the returning X and Y fields (blue and teal) cancel at the readout. A passing wave changes their relative phase, leaving a nonzero sum (orange). The dashed marks show the original mirror positions. The length and phase changes are exaggerated.</p>
         </figcaption>
 </figure>
 
-<p>This detector, meant to be sensitive to GWs on a wide spectrum of frequencies, deviates a lot from the standard <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5256003/pdf/41114_2016_Article_5.pdf">homodyne</a> interferometer, outperforms human designs, and apparently heavily relies on a mirror that reflects only ~6.5% of light back to the arms (even tuning this up just to 7% doubles quantum noise at 30Hz).</p>
+<p>Usually, a detector is configured such that lasers that travel down separate arms combine to destructively interfere and produce a dark spot on a readout sensor. However, when a GW passes through, it stretches space along one arm and contracts it along another. This differential in length causes the two light beams to travel different lengths and thus be more in phase so that the combined light no longer perfectly cancels out and can be detected.</p>
+<p>The challenge in doing this comes from the fact that, unlike our exaggerated example, GWs are incredibly weak, fast moving waves that only stretch/squish space by a factor of around $10^{-21}$. For reference, this would shift LIGO&rsquo;s 4km arms by $2\times 10^{-18}\text{ m}$, which is about 1000x smaller than the radius of a proton. This means that GW detectors have to be incredibly precise, operating with extreme precision where the quantization of light introduces inherent quantum noise in addition to noise from imperfect/moving mirrors and even seismic activity. However, if the detector is carefully arranged, the direct quantum noise and the noise from mirror motion can cancel each other out&ndash;which is what experimentalists (or ML algorithms) strive to achieve to isolate a pure signal.</p>
+<p>The way this isolation is quantified is through strain amplitude spectral density (strain ASD), $\sqrt{S_{h}(f)}$, which is a ratio of the spectral density of the amplitude of the noise and the detector&rsquo;s sensitivity, $H$, to a GW&rsquo;s stretch/contraction factor (also known as strain):
+</p>
+$$ \sqrt{S_h(f)} = \frac{\sqrt{S_{y,\mathrm{noise}}(f)}}{|H(f)|}$$<p>
+expressed as a function of the GWs frequency $f$ (we will often leave out this dependence for brevity). So, one can read a strain ASD curve loosely as the ratio of noise to signal. Ligo&rsquo;s strain ASD looks like</p>
+<figure>
+    <img loading="lazy" src="assets/ligo-hanford-asd.svg"
+         alt="Measured strain amplitude spectral density at LIGO Hanford from 10 to 2,000 Hz" width="570"/> <figcaption>
+            <p>Figure 2. LIGO Hanford on 4 January 2020. The lower the curve, the smaller the strain the detector can resolve at that frequency for a given bandwidth. <a href="https://dcc.ligo.org/LIGO-G2100674/public">Calibrated O3b spectrum, Evan Goetz (LIGO-G2100674)</a>.</p>
+        </figcaption>
+</figure>
+
+<p>Out of the many ML-generated detectors in the zoo, the presenter pointed out one particular design that his team found perplexing.</p>
+<figure>
+    <img loading="lazy" src="assets/zoo-layout.svg"
+         alt="Zoo Broadband with M6 between the two arms and the filter network" width="520"/> <figcaption>
+            <p>Figure 3. Our two-pump reconstruction of Zoo Broadband. M6 sits between the two 4 km arms and the 3 km filter network. S marks the squeezed input (which we can ignore for now). Adapted from <a href="https://doi.org/10.1103/PhysRevX.15.021012">Krenn, Drori &amp; Adhikari, Fig. 4(a)</a></p>
+        </figcaption>
+</figure>
+
+<p>This detector, meant to be sensitive to GWs on a wide spectrum of frequencies, deviates a lot from the standard interferometer presented above, outperforms human designs, and apparently heavily relies on a mirror, M6, that reflects only ~6.5% of light back to the arms. Even tuning the reflectivity of M6 up just to 7% doubles quantum noise at 30Hz.</p>
+<table>
+  <thead>
+      <tr>
+          <th style="text-align: right">M6 reflectivity</th>
+          <th style="text-align: right">quantum strain ASD at 30 Hz ($10^{-25}/\sqrt{ \text{Hz} }$)</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td style="text-align: right">6.6% (original)</td>
+          <td style="text-align: right">2.602</td>
+      </tr>
+      <tr>
+          <td style="text-align: right">7%</td>
+          <td style="text-align: right">5.055</td>
+      </tr>
+      <tr>
+          <td style="text-align: right">31.7%</td>
+          <td style="text-align: right">176.919</td>
+      </tr>
+      <tr>
+          <td style="text-align: right">88%</td>
+          <td style="text-align: right">900.526</td>
+      </tr>
+  </tbody>
+</table>
 <p>Since these designs were generated and tested in simulation, unraveling the mystery of the zoo broadband detector presented itself as a perfect target for Astra 6.3</p>
 <h2 id="theoretical-analysis-of-the-network">Theoretical Analysis of the Network</h2>
 <blockquote>
 <p>This is an overview, but more details can be found in this AI-generated <a href="https://github.com/hasithv/gw-interferometry/blob/main/reports/broadband.pdf">report</a></p></blockquote>
-<p>After a week prompting and grinding <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5256003/pdf/41114_2016_Article_5.pdf">interferometry physics</a>, Astra was able to present this very satisfying tale of geometric sums and linear systems to explain the mechanisms of the optical network (mostly for a technical audience, but I will try my best to get the point across of the cool things that Astra tried):</p>
-<p><strong>Explanation</strong></p>
-<p>The original detector in the paper&rsquo;s figure is configured such that the two sources of noise&ndash;direct quantum noise in the signal and the noise from mirror motion&ndash;cancel each other out.
+<p>After a week prompting and grinding <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5256003/pdf/41114_2016_Article_5.pdf">interferometry physics</a>, Astra was able to present this very satisfying tale of geometric sums and linear systems to explain the mechanisms of the optical network:</p>
+<p><strong>Explanation</strong>
+The full readout of a GW detector can be broken up into two terms: the signal and the noise term
+</p>
+$$
+y = y_{\text{signal}} + y_{\text{noise}}
+$$<p>
+where the signal can be represented as a linear transformation of the GWs strain,
+</p>
+$$
+y_{\text{signal}} = H(f)h(f),
+$$<p>
+and the noise is made up of a direct noise term, $d$ (from just pure quantum noise traversing the detector), and also an optomechanical term which is the result of quantum fluctuations moving the mirrors through radiation pressure,
+</p>
+$$ y_{\text{noise}}(f) = \underbrace{d(f)}_{\text{Direct contribution}} + \underbrace{C(f)x(f)}_{\text{Contribution from mirror motion}}. $$<p>
+It is worthwhile to study $Cx$ some more; the $C$ term is essentially a way to convert mirror motion throughout the network, $x$, into a light fluctuation, but $x$ itself is caused by net forces on the mirror and also causes further feedback forces due to the <a href="https://www.gwoptics.org/processing/optical_spring/optical_spring.php">optical spring effect</a>. These relationships are written as
+</p>
+$$
+Z(f)x(f) = F_{\text{total}}(f)
+$$<p>
+and
+</p>
+$$
+F_{\text{feedback}} = -K(f)x(f),
+$$<p>
+respectively. Where $Z(f)$ describes the force required to move the mirrors some unit distance and $-K(f)$ functions as the spring constant here. We can combine them both by saying that the non-feedback forces are just $F$ and substituting:
+</p>
+$$
+Zx = F - Kx \implies x = \frac{F}{Z + K}.
+$$<p>
+Thus, the expanded noise fluctuation which we want to cancel out to zero is
 </p>
 $$y_{\text{noise}} = d + \frac{C F}{Z +K} \approx 0$$<p>
-</p>
-$$
-x = \frac{F}{Z+K}
-$$<p>
-The authors suggests that M6 contributes to a weak optical spring effect (complete spring effect captured by $K$) that arises from the low amount of reflected light sent back to the arms.</p>
-<details class="post-disclosure">
-  <summary>Including the gravitational-wave signal in the readout</summary>
-  <div><p>While it isn&rsquo;t too crucial for the problem we are studying, the full readout which includes the GW signal looks like
-</p>
-$$y_{\text{readout}} = H(f)h(f) + y_{\text{noise}}(f),$$<p>
-where</p>
-$$
-Hh = \left( d_{h} + \frac{C F_{h}}{Z + K} \right)h
-$$<p>
-is the readout we get from a direct GW signal that produces an arm differential and propagates to the readout, as well as the associated induced mirror motion with radiation pressure.</p>
-</div>
-</details>
-
-<p>So we ask, &ldquo;what exact configurations in the detector allow for such an alignment with a weak optical spring&rdquo;?</p>
+The two terms still largely cancel at 7% reflectivity, but the small mismatch in Figure 4 caused a ~15x increase the total quantum strain ASD at 30 Hz, from 0.772 to 4.397 in units of $10^{-25}/\sqrt{\mathrm{Hz}}$.</p>
 <figure>
-    <img loading="lazy" src="assets/zoo-cancellation.svg"
-         alt="At 30 Hz the direct and motion-induced responses nearly cancel at 6.57% M6 reflectivity and leave a larger residual at 7%" width="465"/> <figcaption>
-            <p>At 30 Hz, one fluctuation reaches the readout directly (blue) and through mirror motion (teal). Raising M6’s power reflectivity from 6.57% to 7% increases their residual from 0.772 to 4.397 in units of $10^{-25}/\sqrt{\mathrm{Hz}}$. Only the orange traces are magnified 15-fold.</p>
+    <img loading="lazy" src="assets/zoo-cancellation-arrows.svg"
+         alt="At 30 Hz the direct and motion arrows nearly oppose each other. The orange arrow shows their sum at 6.57% and 7% M6 reflectivity." width="640"/> <figcaption>
+            <p>Figure 4. Each arrow’s length gives the amplitude and its direction gives the phase, with the direct contribution $d$ (blue) pointing right in both panels. Follow blue, then mirror motion $Cx$ (teal). Perfect cancellation would bring you back to the black dot. The orange arrow shows how far you miss it. At 7%, the arrows differ more in length and angle, so the noise left from this one fluctuation grows from 0.772 to 4.397 in units of $10^{-25}/\sqrt{\mathrm{Hz}}$. Both lower panels use the same 30× zoom.</p>
         </figcaption>
 </figure>
 
-<p>To answer this, we need to isolate the effects of M6, which we can reasonably suspect to be a key player here. We begin by abstracting away the arms side of the network as just one mirror whose only degree of freedom is the difference between arm lengths: $x = L_{X} - L_{Y}.$</p>
+<p>The authors suggests that the cancellation comes from some interplay with how M6 contributes to a weak optical spring effect that arises from the low amount of reflected light sent back to the arms. So we ask, &ldquo;what exact configurations in the detector are behind this interplay&rdquo;?</p>
+<p>To answer this, we need to isolate the effects of M6, which we can reasonably suspect to be a key player here, by expressing the critical parts of the network in terms of M6&rsquo;s parameters. We begin by abstracting away the arms side of the network as just one mirror whose only degree of freedom is the difference between arm lengths: $x = L_{X} - L_{Y}.$</p>
 <figure>
-    <img loading="lazy" src="assets/zoo-condensed.svg"
-         alt="Two arms moving oppositely reduce to one effective mirror A on the arm side of M6" width="480"/> <figcaption>
-            <p>The X arm lengthens as Y shortens. We represent the arm optics by one effective reflector $A$ and retain the differential motion $x=\delta L_X-\delta L_Y$. M6 stays separate.</p>
+    <img loading="lazy" src="assets/zoo-arms-reduced.svg"
+         alt="The X arm lengthens and the Y arm shortens. Their combined response is represented by a single reflector A." width="600"/> <figcaption>
+            <p>Figure 5. The X arm lengthens as the Y arm shortens. From M6, the two arms look like one mirror with reflection coefficient $A(f)$ and displacement $x=\delta L_X-\delta L_Y$. M6 and the filter remain separate.</p>
         </figcaption>
 </figure>
 
@@ -63,10 +122,10 @@ is the readout we get from a direct GW signal that produces an arm differential 
 $$
 A=\frac{\gamma - q}{\gamma + q}
 $$<p>
-where $q$ describes an optical fluctuation in the arms (along with an optical loss term), and $\gamma$ is the effective escape width of the arms (a parameter that determines how fast an electric field &rsquo;leaks&rsquo; out).
+where $q$ is related to the frequency (along with an optical loss term), and $\gamma$ is the effective escape width of the arms (a parameter that determines how fast an electric field &rsquo;leaks&rsquo; out of a two mirror cavity).
 </p>
 $$\gamma = \frac{\gamma_{X} + R \gamma_{Y}}{T}, \quad q=if +\delta$$<p>
-And $R$ and $T$ are the reflection and transmission coefficients of the beam splitter BS1. So, an incoming field $E(f)$ from the M6 mirror going to the arms would be reflected back with $A E(f)$. To understand the dependence on $f$ and $\gamma$ better, ignoring optical losses $\delta$, we note that</p>
+And $R$ and $T$ are the reflection and transmission coefficients of the beam splitter BS1. So, an incoming field $E(f)$ from the M6 mirror going to the arms would be reflected back as $A E(f)$. To understand the dependence on $f$ and $\gamma$ better, ignoring optical losses $\delta$, we note that</p>
 <table>
   <thead>
       <tr>
@@ -89,17 +148,22 @@ And $R$ and $T$ are the reflection and transmission coefficients of the beam spl
       </tr>
   </tbody>
 </table>
-<p>Furthering this line of reasoning, we can also combine the arms and M6 into one module. To show an explicit example since this is easy enough, given an M6 reflection coefficient $r$, an incoming field from M6 headed towards the arms with amplitude $E_{0}$, we get a geometric series like
+<p>Furthering this line of reasoning, we can also combine the arms and M6 into one module, which gives us an optical response of
+</p>
+$$A_o= r^* + \frac{t^2A}{1-rA},$$<p>
+where $r$ and $t=i\sqrt{1-|r|^2}$ are the reflectivity and transmissivity of M6, respectively.</p>
+<details class="post-disclosure">
+  <summary>Deriving the arms &#43; M6 reflection coefficient</summary>
+  <div><p>To show the explicit derivation since this is easy enough, given the M6 reflection coefficient $r$, an incoming field from M6 headed towards the arms with amplitude $E_{0}$, we get a geometric series like
 </p>
 $$ E_{\mathrm{total}} =E_{0}\left[1+rA+(rA)^2+\cdots\right] = \frac{E_{0}}{1-rA} $$<p>
 where each term represents a different number of bounces off between M6 and the arms:</p>
 <figure>
     <img loading="lazy" src="assets/zoo-visits.svg"
          alt="Successive visits to the arms, with light transmitted and reflected at every encounter with M6" width="460"/> <figcaption>
-            <p>From top to bottom, M6 reflects part of the incident field immediately (gray). Each return from the arms (teal) splits again, sending a fraction back toward the arms (blue) and the rest toward the filter, neglecting loss.</p>
+            <p>Figure 6. From top to bottom, M6 reflects part of the incident field immediately (gray). Each return from the arms (teal) splits again, sending a fraction back toward the arms (blue) and the rest toward the filter, neglecting loss.</p>
         </figcaption>
 </figure>
-
 <table>
   <thead>
       <tr>
@@ -128,110 +192,101 @@ where each term represents a different number of bounces off between M6 and the 
 </table>
 <p>Taking into account the one immediate reflection off of M6 and the transmission coefficient of M6, $t=i\sqrt{1-|r|^2}$, to make the arms and M6 one module, we find that the reflection coefficient for an incident field on M6 headed going from the filter towards the arms is
 </p>
-$$A_o= \underbrace{r^*}_{\text{Prompt reflection}} + \underbrace{\frac{t^2A}{1-rA}}_{\text{Repeated reflections}}.$$<p>
-Without optical losses, we observe that $|A_{o}|^2=1$ independently of $r$, but this doesn&rsquo;t mean that the reflectivity of M6 has no effect on the optical response of the arms and M6. A more illuminating way to rewrite $A_{o}$ is
+$$A_o= \underbrace{r^*}_{\text{Prompt reflection}} + \underbrace{\frac{t^2A}{1-rA}}_{\text{Repeated reflections}}.$$</div>
+</details>
+
+<p>Without optical losses, we observe that $|A_{o}|^2=1$ independently of $r$, but this doesn&rsquo;t mean that the reflectivity of M6 has no effect on the optical response of the arms and M6. A more illuminating way to rewrite $A_{o}$ is
 </p>
 $$
 A_{o} = e^{-2i\nu} \left(1 - \frac{2\mathrm{Re}(W)}{(\delta + \mathrm{Re}(W)) + i(f + \mathrm{Im}(W))}\right)
 $$<p>
-Where $W = \gamma (1-r)/(1+r)$ and  $\nu = \arg(1+r)$. We assumed $\gamma$ to due to a resonant tuning assumption (details in the repo), but $W$ is generally complex as M6 introduces an additional reflection phase. This form allows us to see that $A_{o}$ is broken down into a frequency-independent (prompt reflection) response as well as a frequency dependent resonant response that is associated with light stored in the effective optical cavity that the combined arms and M6 module are represented as.</p>
-<p>Further, we note that the real part of $W$ contributes to the escape bandwidth and internal decay away from the resonant response, whereas the imaginary part determines the resonant frequency of the response (at frequency $f_{res} = -\mathrm{Im}(W)$, we get the strongest reinforcements from the resonance term).</p>
-<p>In a more technical, but also more illuminating light, if we take the magnitude squared of the resonant contribution and neglecting optical losses, we obtain
+Where $W = \gamma (1-r)/(1+r)$ and  $\nu = \arg(1+r)$. We assumed $\gamma \in \mathbb{R}$ to due to a resonant tuning assumption (details in the repo), but $W$ is generally complex as M6 introduces an additional reflection phase. This form allows us to see that $A_{o}$ is broken down into a frequency-independent (prompt reflection) response as well as a frequency dependent resonant response that is associated with light stored in the effective optical cavity of the arms+M6.</p>
+<p>Further, we note that the real part of $W$ contributes to the escape bandwidth and internal decay, whereas the imaginary part determines the resonant frequency of the response (at frequency $f_{res} = -\mathrm{Im}(W)$, we get the strongest reinforcements from the resonance term). And since $W$ itself is controlled directly by M6 with
 </p>
-$$ |H_{\mathrm{res}}(f)|^2= \frac{4}{1+\left( \frac{f+\operatorname{Im}(W)}{\operatorname{Re}(W)} \right)^2}, $$<p>
-and we recognize this as a Lorentzian centered at $-\operatorname{Im}(W)$, with a half width at half maximum of $\operatorname{Re}(W)$.</p>
+$$
+W = \gamma \frac{1-r}{1+r},
+$$<p>
+it is a good candidate to study in order to explain the network&rsquo;s sensitivity to M6.</p>
 <figure>
     <img loading="lazy" src="assets/zoo-resonance.svg"
-         alt="M6 broadens the signal mode and shortens its field decay time from 566 to 337 microseconds" width="520"/> <figcaption>
-            <p>With M6, the signal mode broadens and its field decay time falls from 566 to 337 µs. The dots mark half power on the left and $1/e$ of the initial field on the right. Both plots are normalized and neglect internal loss.</p>
+         alt="Normalized resonance curves and field decay for the arms alone and with M6" width="610"/> <figcaption>
+            <p>Figure 7. M6 broadens the <a href="https://www.rp-photonics.com/optical_resonators.html">optical resonance</a> (left). When the drive stops, the stored field falls to $1/e$ of its initial amplitude in 337 µs with M6, compared with 566 µs for the arms alone (right). Both plots neglect internal loss.</p>
         </figcaption>
 </figure>
 
-<p>The most important takeaway is that $W$ sets both the resonant frequency and also the internal field storage time. And $W$ itself is controlled directly by M6, recall that
+<p>Now, the missing piece to fully connect the field incoming to the M6 and arms module, $v$, to the outgoing field, $u$, is to account for the radiation pressure and various optical/mechanical couplings between mirror motion and incoming fields. The output, $u$, is written as
 </p>
-$$
-W = \gamma \frac{1-r}{1+r}.
-$$<p>
-Thus, it is a good candidate to study in order to explain the network&rsquo;s sensitivity to M6.</p>
-<p>Now, the missing piece to fully connect the field incoming to the M6 and arms network, $v$, to the outgoing field, $u$, is accounting for the radiation pressure and various optical/mechanical couplings between mirror motion and incoming fields:</p>
-<ul>
-<li>$L_o(f)$, the radiation-pressure force generated by an incident optical fluctuation, $v$, from the filter side</li>
-<li>$a_o(f)$, the outgoing optical field generated by a differential arm displacement, $x$</li>
-<li>$K_o(f)$, the optical rigidity generated by the module</li>
-</ul>
-<p>We derive their relationship as
+$$ u=\underbrace{A_ov}_{\text{Reflection}} +\underbrace{a_ox}_{\text{Mirror motion}}, $$<p>
+and mirror motion is once again expressed as a combination of the previously discussed incoming-light-induced radiation pressure and the optical spring effect:
+</p>
+$$ F_o= Zx =\underbrace{L_ov}_{\text{Radiation pressure}} -\underbrace{K_ox}_{\text{Optical spring}}. $$<p>
+It is convenient to write these in an &lsquo;optical resonance matrix&rsquo; like:
 </p>
 $$ \begin{bmatrix} u\\ F_{o} \end{bmatrix} = \begin{bmatrix} A_o & a_o\\ L_o & -K_o \end{bmatrix} \begin{bmatrix} v\\ x \end{bmatrix} $$<p>
-where
+where we can derive the following expressions:
 </p>
 $$ D(f)=\frac{\sqrt{J\operatorname{Re}(W)/(kc)}}{q+W} $$<p>
 </p>
 $$ \begin{aligned} L_o&=-ie^{-i(\alpha+\nu)}D\\[4pt] a_o&=-kc\,e^{i(\alpha-\nu)}D \end{aligned} $$<p>
 </p>
 $$ K_o= \frac{J\operatorname{Im}(W)} {(q+\operatorname{Re}(W))^2+ \operatorname{Im}(W)^2}, $$<p>
-and $J$ is an optomechanical coupling strength parameter and $\alpha$ the phase of the stored carrier.</p>
-<p>From here, we can determine that the effective outgoing field (i.e. all that we care about from M6+arms) is
-</p>
-$$ u= \underbrace{A_ov}_{\text{Direct reflection}} + \underbrace{\frac{a_oL_ov}{Z+K_o}}_{\text{Motion-induced reflection}}, $$<p>
-where we see how there is one term that comes directly from a reflection, and the other term is fluctuations from radiation-pressure induced motion. Their dependences on $W$ can be shown to be
-</p>
-$$ A_o=e^{-2i\nu}\frac{q-W^*}{q+W}, $$<p>
-</p>
-$$ a_oL_o= ie^{-2i\nu} \frac{J\operatorname{Re}(W)}{(q+W)^2}.$$<p>
-And the effects of the rest of the network are very straightforward, but tedious, linear manipulations of $u$ and an additional feedback field on $v$. After computing all those effects, we get the final readout expression of the noise that $u$ produces:
-</p>
-$$ y_{\mathrm{noise}}(f) = \underbrace{d}_{\text{Direct}} + \underbrace{\frac{CF}{Z+K}}_{\text{Motion-induced}}, $$<p>
-where $d, CF, K$ are all simple modifications of our previous $A_{o}v, a_{o}L_{o}v, K_{o}$, respectively.  We want to minimize the noise amplitude $|y_{\text{noise}}(f)|$ as much as possible for a clear reading of the GW signal. We measure this noise explicitly as Amplitude Spectral Density (ASD) in plots like the following (except the amplitude is normalized according to the amplitude of an incoming GW, known as strain units that tell us how much less noise there is relative to a GW signal at a specific frequency):</p>
-<figure>
-    <img loading="lazy" src="assets/ligo-hanford-asd.svg"
-         alt="Measured strain noise at LIGO Hanford from 10 to 2,000 Hz" width="495"/> <figcaption>
-            <p><a href="https://dcc.ligo.org/LIGO-G2100674/public">Calibrated O3b data from Evan Goetz, LIGO-G2100674</a></p>
-        </figcaption>
-</figure>
-
-<p>Now, here is where the framework we develop pays off: given that all terms in $y_{noise}$ stem directly from the response matrix
-</p>
-$$ \begin{bmatrix} u\\ F_{o} \end{bmatrix} = \begin{bmatrix} A_o & a_o\\ L_o & -K_o \end{bmatrix} \begin{bmatrix} v\\ x \end{bmatrix}, $$<p>
-note how all four entires of our response matrix , including the optical spring, are able to expressed in terms of W, which in turn is a simple function of $\gamma$ and $r$. Thus, modifications to the arms+M6 network can be repaired by solving for a new $r'$ and $\gamma'$ while holding $W$ constant.
+in which $J$ is an optomechanical coupling strength parameter and $\alpha$ the phase of the stored carrier. This is a really convenient set of equations since they are all clearly dependent on $W$, and&ndash;as we are about to find&ndash;are easily extendable to account for the rest of the network on the filter side.</p>
+<p>Recalling that force is simply $Zx$ ($Z$ is a fundamental, mechanical collection of constants each of the detector&rsquo;s mirrors), we see
 </p>
 $$
-r' = \frac{\gamma' - W}{\gamma'+W}
+F_{o} = Zx =\implies x = \frac{L_{0}v}{Z + K}
 $$<p>
-Since both $r'$ and $\gamma'$ are determined by physical mirror/beamsplitter characteristics, this establishes a family of distinct configurations that all share the same optical resonance.</p>
-<p>To preserve the complete optomechanical response, $y_{\text{noise}}$, we only need to add constraints to preserve the additional $W, J,$ and $\delta$ terms as well. And finally, to account for the light that returning from the filter network, we also tune the phase shifts in the optical network surrounding the arms and M6 (also computed analytically, but omitted to save space).</p>
-<h2 id="tuning-m6">Tuning M6</h2>
-<p>Now, we verify our hypothesis that optical resonance, $W$, can be used to explain network response to modifications. First, we note how increasing the reflectivity of M6 changes $W$ and blows up the quantum noise at 30Hz (which is the heuristic we will be using here)</p>
+which allows us to write the output as
+</p>
+$$ u = A_ov+\frac{a_oL_ov}{Z+K_o} $$<p>
+Notice how the form of the Arms+M6 module&rsquo;s output field, $u$, is very similar to that of the final readout noise (where we assumed WLOG that $h=0$), $y_{\text{noise}}$:
+</p>
+$$y_{\text{noise}} = d + \frac{C F}{Z +K}.$$<p>
+This is fully intentional as it now allows us to find simple relationships that take us from an incoming $v$ to the overall network noise terms:</p>
 <table>
   <thead>
       <tr>
-          <th style="text-align: right">M6 reflectivity</th>
-          <th style="text-align: right">$W$ (Hz)</th>
-          <th style="text-align: right">Quantum noise at 30 Hz</th>
+          <th style="text-align: left">Contribution</th>
+          <th style="text-align: center">Arms + M6 module</th>
+          <th style="text-align: center">Full detector</th>
       </tr>
   </thead>
   <tbody>
       <tr>
-          <td style="text-align: right">6.6% (original)</td>
-          <td style="text-align: right">$472.76+24.66i$</td>
-          <td style="text-align: right">2.602</td>
+          <td style="text-align: left">Direct response</td>
+          <td style="text-align: center">$A_o v$</td>
+          <td style="text-align: center">$d$</td>
       </tr>
       <tr>
-          <td style="text-align: right">7%</td>
-          <td style="text-align: right">$481.10+26.02i$</td>
-          <td style="text-align: right">5.055</td>
+          <td style="text-align: left">Motion-induced numerator</td>
+          <td style="text-align: center">$a_o L_o v$</td>
+          <td style="text-align: center">$CF$</td>
       </tr>
       <tr>
-          <td style="text-align: right">31.7%</td>
-          <td style="text-align: right">$979.09+153.44i$</td>
-          <td style="text-align: right">176.919</td>
-      </tr>
-      <tr>
-          <td style="text-align: right">88%</td>
-          <td style="text-align: right">$2735.30+4065.11i$</td>
-          <td style="text-align: right">900.526</td>
+          <td style="text-align: left">Optical rigidity</td>
+          <td style="text-align: center">$K_o$</td>
+          <td style="text-align: center">$K$</td>
       </tr>
   </tbody>
 </table>
+<p>But the cool thing is that we don&rsquo;t need to do all the work to find all these transformations. Instead, we can simply rewrite $v$ as a function of an incoming portion as well as feedback from the outgoing field from the arms+M6:
+</p>
+$$
+v = v_{\text{in}} + Bu
+$$<p>
+where the complex optical response of the return path is captured by $B$ and are calculated in more detail in the full report. For this equation (which we established is all we need to care about) to be preserved across modifications of $B$ and $u$, we just need to make sure the relative phase between $v_{\text{in}}$ and $Bu$ are preserved.</p>
+<p>Now, here is where we see the payoff with $W$. Suppose we modify M6 and compensate by changing the arms such that $W, J$ and $\delta$ remain constant, then we get the modified
+</p>
+$$ \begin{aligned} A_o'&=A_o e^{-2i\Delta\nu}\\ a_o'&=a_o e^{i(\Delta\alpha-\Delta\nu)}\\ L_o'&=L_o e^{-i(\Delta\alpha+\Delta\nu)}\\ K_o'&=K_o. \end{aligned} $$<p>
+terms. This is really, really nice since all we need to get the same exact output $u$ from the arms+M6, which has a direct correspondence to $y_{\text{noise}}$, is simply account for the proper phase change $\Delta \nu$ and $\Delta \alpha$ terms! This is far simpler than all the relationships behind a full optical network and its feedbacks.</p>
+<p>In fact, the only change we need to make to preserve the phase relative to the incoming field is
+</p>
+$$
+\arg\left(\frac{B'u'}{v'_{\mathrm{in}}}\right) = \arg\left(\frac{Bu}{v_{\mathrm{in}}}\right)$$<p>
+and this can be fairly easily solved as long as we do the tedious legwork in determining $B$.</p>
+<p>Thus, modifications to the arms+M6 network can be repaired by preserving $W, \delta$ and $J$ (the variables that the optical resonance matrix depends on), and also finding the right filter adjustments to set the right relative phases.</p>
+<h2 id="tuning-m6">Tuning M6</h2>
+<p>Now, we verify our hypothesis that optical resonance, $W$, can be used to explain network response to modifications.</p>
 <p>Recall the authors of the original paper suggest that the light reflected light produces a weak optical spring effect. If this were the sole explanation, then we should be able to increase the original detector&rsquo;s M6 reflection from 6.6% reflectivity to 15%, and restoring the resonance of the spring through manipulation of mirror phases and transmissions should repair the quantum noise. But we find that this is a pretty weak argument since multiple different ways of restore resonance don&rsquo;t admit a fix:</p>
 <table>
   <thead>
@@ -348,7 +403,7 @@ Since both $r'$ and $\gamma'$ are determined by physical mirror/beamsplitter cha
     <a href="assets/zoo-m6-repair.svg" aria-label="View left plot at full size"><img src="assets/zoo-m6-repair.svg" alt="Simulated quantum strain spectra before and after changing M6 to 15%, with the repaired spectrum’s fractional deviation below" loading="lazy"></a>
     <a href="assets/zoo-m6-sweep.svg" aria-label="View right plot at full size"><img src="assets/zoo-m6-sweep.svg" alt="Quantum strain ASD at 30 Hz for changes to M6 alone and with analytical compensation" loading="lazy"></a>
   </div>
-  <figcaption>Left: Original and repaired spectra after changing M6 to 15% reflectivity; the lower panel shows their fractional deviation. Right: quantum strain ASD at 30Hz across multiple M6 reflectivities, with and without repair.</figcaption>
+  <figcaption>Figure 8 (left). Original and repaired spectra after changing M6 to 15% reflectivity; the lower panel shows their fractional deviation. Figure 9 (right). Quantum strain ASD at 30Hz across multiple M6 reflectivities, with and without repair.</figcaption>
 </figure>
 
 <h2 id="simplifying-and-improving-the-detector">Simplifying and Improving the Detector</h2>
@@ -356,7 +411,7 @@ Since both $r'$ and $\gamma'$ are determined by physical mirror/beamsplitter cha
 <figure>
     <img loading="lazy" src="assets/zoo-no-m6-asd.svg"
          alt="Simulated quantum ASD before and after removing M6 and retuning the eight-mirror layout" width="526"/> <figcaption>
-            <p>Removing M6 alone (orange) raises the quantum noise at 30 Hz by a factor of 11. After retuning (dashed teal), the eight-mirror detector matches Zoo Broadband to within 0.1% across 30–5,000 Hz.</p>
+            <p>Figure 10. Removing M6 alone (orange) raises the quantum noise at 30 Hz by a factor of 11. After retuning (dashed teal), the eight-mirror detector matches Zoo Broadband to within 0.1% across 30–5,000 Hz.</p>
         </figcaption>
 </figure>
 
@@ -364,7 +419,7 @@ Since both $r'$ and $\gamma'$ are determined by physical mirror/beamsplitter cha
 <figure>
     <img loading="lazy" src="assets/zoo-seven-layout.svg"
          alt="P7b seven-mirror layout with one split pump, two 4 km arms and a 3 km filter" width="526"/> <figcaption>
-            <p>In P7b, a single laser feeds both 4 km arms. The signal leaves BS1 without passing through M6, and two mirrors (M7 and M8) form the 3 km filter. The local oscillator (LO) provides the reference beam for the readout.</p>
+            <p>Figure 11. In P7b, a single laser feeds both 4 km arms. The signal leaves BS1 without passing through M6, and two mirrors (M7 and M8) form the 3 km filter. The local oscillator (LO) provides the reference beam for the readout.</p>
         </figcaption>
 </figure>
 
@@ -403,7 +458,7 @@ Since both $r'$ and $\gamma'$ are determined by physical mirror/beamsplitter cha
 <figure>
     <img loading="lazy" src="assets/zoo-noise-comparison.svg"
          alt="Free-mirror quantum strain noise above and controlled combined strain noise below for Voyager, Zoo Broadband, and P7b" width="600"/> <figcaption>
-            <p>Top: With the mirrors free to move, P7b’s quantum strain noise is 46% lower than Zoo Broadband’s near 43 Hz. Bottom: With feedback control and other noise sources included, P7b’s strain noise at 30 Hz is about one-sixth of Zoo Broadband’s.</p>
+            <p>Figure 12. Top: With the mirrors free to move, P7b’s quantum strain noise is 46% lower than Zoo Broadband’s near 43 Hz. Bottom: With feedback control and other noise sources included, P7b’s strain noise at 30 Hz is about one-sixth of Zoo Broadband’s.</p>
         </figcaption>
 </figure>
 
@@ -425,7 +480,9 @@ $$ \sqrt{S_{x,\mathrm{thermal}}} \propto \frac{1}{\sqrt{A_{\mathrm{eff}}}}.$$<p>
 So, on a LIGO-like setup, I wanted to see if Astra can put together an interesting beam design:</p>
 <figure>
     <img loading="lazy" src="assets/arm-beams/arm-and-spots-clean.svg"
-         alt="Light paths in a two-arm detector and the simulated input and end beam spots" width="526"/> 
+         alt="Light paths in a two-arm detector and the simulated input and end beam spots" width="526"/> <figcaption>
+            <p>Figure 13. Light enters each arm through the input mirror and reflects off the end mirror. The simulated spots below show how the Gaussian and C5 beams spread light across each mirror.</p>
+        </figcaption>
 </figure>
 
 <p>Astra approached this problem drawing upon the recent works of:</p>
@@ -493,14 +550,16 @@ So, on a LIGO-like setup, I wanted to see if Astra can put together an interesti
 <figure>
     <img loading="lazy" src="assets/arm-beams/asd-laser-limit-clean.svg"
          alt="Simulated strain noise and the 30-300 Hz band under a common laser power limit" width="640"/> <figcaption>
-            <p>The spike at ~725Hz is known as a violin spike! The strings holding up the mirrors&rsquo; resonant frequency is around there, so small driving forces get amplified a lot in that range. Interferometry is quite cool.</p>
+            <p>Figure 14. The spike at ~725Hz is known as a violin spike! The strings holding up the mirrors&rsquo; resonant frequency is around there, so small driving forces get amplified a lot in that range. Interferometry is quite cool.</p>
         </figcaption>
 </figure>
 
 <p>The main limitations with this asymmetric design is that it requires a lot of mirror control to be able to produce the required beam shape, and it is also more prone to alignment errors. When the tilt of the mirror is not perfect, then we require a stronger beam power to account for the light lost to misalignment. The conical beam is especially susceptible to this, whereas gaussian and ring beams can be very resistant.</p>
 <figure>
     <img loading="lazy" src="assets/beam-tilt-comparison.png"
-         alt="Beam design comparison under mirror tilt" width="446"/> 
+         alt="Beam design comparison under mirror tilt" width="446"/> <figcaption>
+            <p>Figure 15. Laser power needed to maintain 1 MW per arm as the mirrors tilt in opposite directions. The conical beam reaches the 340 W limit at 1.53 nrad per mirror and C5 at 3.59 nrad.</p>
+        </figcaption>
 </figure>
 
 <p>If this C5 beam is physically realizable, it could be a good compromise between the conical and corrected ring beams given that we can remain under 3.5 nrads of tilt per mirror.</p>

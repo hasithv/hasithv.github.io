@@ -295,6 +295,13 @@ body:has(.home-main) #menu { font-size: 16px; gap: 20px; }
 
 .post-content figure > figcaption { font-weight: 400; }
 
+/* The selected redwood sprig closes each article. */
+.post-endmark { display: flex; align-items: center; justify-content: center; gap: 14px; width: min(100%, 320px); margin: 24px auto 20px; pointer-events: none; }
+.post-endmark::before, .post-endmark::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+.post-endmark-filters { position: absolute; width: 0; height: 0; overflow: hidden; }
+.post-endmark img { display: block; flex: 0 0 auto; width: 110px; max-width: 100%; height: auto; filter: url(#sprig-olive); }
+.dark .post-endmark img { filter: url(#sprig-twilight); }
+
 /* A botanical endpiece, like the closing illustration in a book. */
 .forest-footer {
   width: 100%;

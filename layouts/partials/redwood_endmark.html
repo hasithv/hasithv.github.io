@@ -1,0 +1,26 @@
+{{- with resources.Get "images/redwood-sprig-endmark.png" -}}
+  {{- $sprig := .Resize "440x webp q90" -}}
+  <div class="post-endmark" aria-hidden="true">
+    <svg class="post-endmark-filters" xmlns="http://www.w3.org/2000/svg" width="0" height="0" focusable="false">
+      <defs>
+        <filter id="sprig-olive" color-interpolation-filters="sRGB">
+          <feColorMatrix type="matrix" values=".2126 .7152 .0722 0 0 .2126 .7152 .0722 0 0 .2126 .7152 .0722 0 0 0 0 0 1 0"/>
+          <feComponentTransfer>
+            <feFuncR type="linear" slope=".3882" intercept=".3373"/>
+            <feFuncG type="linear" slope=".3686" intercept=".3765"/>
+            <feFuncB type="linear" slope=".3294" intercept=".2078"/>
+          </feComponentTransfer>
+        </filter>
+        <filter id="sprig-twilight" color-interpolation-filters="sRGB">
+          <feColorMatrix type="matrix" values=".2126 .7152 .0722 0 0 .2126 .7152 .0722 0 0 .2126 .7152 .0722 0 0 0 0 0 1 0"/>
+          <feComponentTransfer>
+            <feFuncR type="linear" slope=".3647" intercept=".1333"/>
+            <feFuncG type="linear" slope=".3529" intercept=".2314"/>
+            <feFuncB type="linear" slope=".3020" intercept=".1804"/>
+          </feComponentTransfer>
+        </filter>
+      </defs>
+    </svg>
+    <img src="{{ $sprig.RelPermalink }}" width="{{ $sprig.Width }}" height="{{ $sprig.Height }}" alt="" loading="lazy" decoding="async">
+  </div>
+{{- end -}}

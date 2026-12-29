@@ -10,7 +10,7 @@ The third version removes the warm glow along the forest floor, replacing it wit
 
 Edit this existing twilight watercolor redwood forest footer. Make ONLY a local lighting/color correction in the lower third: remove the apparent warm light source, amber/brown luminous mist, and bright glow along the forest floor and lower gaps. Replace those illuminated washes with subdued deep forest-green and charcoal-green watercolor shadows, blending naturally with nearby dark foliage. Lower gaps should feel like unlit forest at dusk, not a sunset, campfire, or uplighting. Keep subtle dark umber trunks, but no glowing trunk bases. Preserve the exact composition, recognizable tree shapes, scale, all upper foliage, watercolor style, low detail, full-bleed side edges, wide aspect ratio, and genuine alpha transparency. Retain gentle tonal layering, without adding pale highlights or making everything a flat silhouette. Do not add objects, a backdrop, sky, text, or more detail.
 
-The second twilight version darkens the forest with smoky green washes and removes the pale gray-lavender coating from the foliage. Created with the built-in image_gen tool; the original twilight version is retained as a source draft.
+The second twilight version darkened the forest with smoky green washes and removed the pale gray-lavender coating from the foliage. Superseded artwork drafts have been removed; earlier committed versions remain available in Git history.
 
 Created with the built-in image_gen tool as a palette refinement of the approved watercolor composition. Moss and olive foliage, pale sage depth layers, and retained warm brown washes bring green hues back while keeping the watercolor forms and full-bleed edges.
 
