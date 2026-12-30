@@ -66,9 +66,9 @@ where the signal can be represented as a linear transformation of the GWs strain
 $$
 y_{\text{signal}} = H(f)h(f),
 $$
-and the noise is made up of a direct noise term, $d$ (from just pure quantum noise traversing the detector), and also an optomechanical term which is the result of quantum fluctuations moving the mirrors through radiation pressure,
+and the noise is made up of a direct noise term, $d$ (from just pure quantum noise traversing the detector), and also an optomechanical term which is the result of quantum fluctuations moving the mirrors through [radiation pressure](https://en.wikipedia.org/wiki/Cavity_optomechanics#Radiation_pressure_force),
 $$ y_{\text{noise}}(f) = \underbrace{d(f)}_{\text{Direct contribution}} + \underbrace{C(f)x(f)}_{\text{Contribution from mirror motion}}. $$
-It is worthwhile to study $Cx$ some more; the $C$ term is essentially a way to convert mirror motion throughout the network, $x$, into a light fluctuation, but $x$ itself is caused by net forces on the mirror and also causes further feedback forces due to the [optical spring effect](https://www.gwoptics.org/processing/optical_spring/optical_spring.php). These relationships are written as
+It is worthwhile to study $Cx$ some more; the $C$ term is essentially a way to convert mirror motion throughout the network, $x$, into a light fluctuation, but $x$ itself is caused by net forces on the mirror and also causes further feedback forces due to the [optical spring effect](https://en.wikipedia.org/wiki/Cavity_optomechanics#Optical_spring_effect). These relationships are written as
 $$
 Z(f)x(f) = F_{\text{total}}(f)
 $$
@@ -152,11 +152,11 @@ where we can derive the following expressions:
 $$ D(f)=\frac{\sqrt{J\operatorname{Re}(W)/(kc)}}{q+W} $$
 $$ \begin{aligned} L_o&=-ie^{-i(\alpha+\nu)}D\\[4pt] a_o&=-kc\,e^{i(\alpha-\nu)}D \end{aligned} $$
 $$ K_o= \frac{J\operatorname{Im}(W)} {(q+\operatorname{Re}(W))^2+ \operatorname{Im}(W)^2}, $$
-in which $J$ is an optomechanical coupling strength parameter and $\alpha$ the phase of the stored carrier. This is a really convenient set of equations since they are all clearly dependent on $W$, and--as we are about to find--are easily extendable to account for the rest of the network on the filter side.
+in which $J \propto P/\gamma$ is an optomechanical coupling strength parameter ($P$ is the total injected laser power) and $\alpha$ the phase of the stored carrier field (the 'main' resonant frequency field that is circulating through the cavity). This is a really convenient set of equations since they are all clearly tunable with just $W, J$, and  $\delta$, and--as we are about to find--are easily extendable to account for the rest of the network on the filter side.
 
-Recalling that force is simply $Zx$ ($Z$ is a fundamental, mechanical collection of constants each of the detector's mirrors), we see
+Recalling that force is simply $Zx$ ($Z$ is a collection of fundamental, mechanical constants each of the detector's mirrors), we see
 $$
-F_{o} = Zx =\implies x = \frac{L_{0}v}{Z + K}
+F_{o} = Zx \implies x = \frac{L_{0}v}{Z + K}
 $$
 which allows us to write the output as
 $$ u = A_ov+\frac{a_oL_ov}{Z+K_o} $$
@@ -176,9 +176,22 @@ v = v_{\text{in}} + Bu
 $$
 where the complex optical response of the return path is captured by $B$ and are calculated in more detail in the full report. For this equation (which we established is all we need to care about) to be preserved across modifications of $B$ and $u$, we just need to make sure the relative phase between $v_{\text{in}}$ and $Bu$ are preserved.
 
-Now, here is where we see the payoff with $W$. Suppose we modify M6 and compensate by changing the arms such that $W, J$ and $\delta$ remain constant, then we get the modified
+Now, here is where we see the payoff with $W$ and the resonant matrix. Suppose we modify M6's reflectivity from $r \to r'$ and want to compensate for it. First, we begin by restoring the original arms+M6 optical response through finding the right configuration to restore the original $W, J, \delta$ coefficients. For $W,$ this means finding a $\gamma'$ such that
+$$
+W' = W \implies \gamma' \frac{1-r'}{1+r'} = \gamma \frac{1+r'}{1-r'}
+$$
+$$
+\implies \gamma' = W \frac{1+r'}{1-r'}.
+$$
+To restore $J'$ to $J$, simply recall that $J \propto P/\gamma$, where $P$ is the total injected laser power. Thus, we modify the power such that
+$$
+J' = J \implies P' = P\frac{\gamma'}{\gamma}.
+$$
+Finally, restoring $\delta'$ to $\delta$ is a matter of physically modifying the mirrors/arms for light fields to incur more losses as it propagates through the network. Now that we know exactly what $W', \gamma',$ and $\delta$ we need, it is fairly easy to tune parameters of the arms + M6 to get them.
+
+After tuning, we get the modified optical response matrix elements
 $$ \begin{aligned} A_o'&=A_o e^{-2i\Delta\nu}\\ a_o'&=a_o e^{i(\Delta\alpha-\Delta\nu)}\\ L_o'&=L_o e^{-i(\Delta\alpha+\Delta\nu)}\\ K_o'&=K_o. \end{aligned} $$
-terms. This is really, really nice since all we need to get the same exact output $u$ from the arms+M6, which has a direct correspondence to $y_{\text{noise}}$, is simply account for the proper phase change $\Delta \nu$ and $\Delta \alpha$ terms! This is far simpler than all the relationships behind a full optical network and its feedbacks.
+This is really, really nice since all we need to get the same exact output $u$ from the arms+M6, which has a direct correspondence to $y_{\text{noise}}$, is simply account for the final remaining phase change $\Delta \nu$ and $\Delta \alpha$ terms! This is far simpler than all the relationships behind a full optical network and its feedbacks.
 
 In fact, the only change we need to make to preserve the phase relative to the incoming field is
 $$
@@ -189,9 +202,9 @@ Thus, modifications to the arms+M6 network can be repaired by preserving $W, \de
 
 ## Tuning M6
 
-Now, we verify our hypothesis that optical resonance, $W$, can be used to explain network response to modifications.
+Now, we verify our hypothesis that optical resonance terms, $W, J$, and $\delta$, can be used to explain network response to modifications.
 
-Recall the authors of the original paper suggest that the light reflected light produces a weak optical spring effect. If this were the sole explanation, then we should be able to increase the original detector's M6 reflection from 6.6% reflectivity to 15%, and restoring the resonance of the spring through manipulation of mirror phases and transmissions should repair the quantum noise. But we find that this is a pretty weak argument since multiple different ways of restore resonance don't admit a fix:
+First, recall the authors of the original paper suggest that the light reflected light produces a weak optical spring effect. If this were the sole explanation, then we should be able to increase the original detector's M6 reflectivity from 6.6% reflectivity to 15%, and restoring the resonance of the spring through manipulation of mirror phases and transmissions should repair the quantum noise. But we find that this is a pretty weak argument since multiple different ways of restore resonance don't admit a fix:
 
 | M6 reflectivity | Compensating adjustments     | Resonance (Hz) | Quantum noise at 30 Hz | Noise relative to original |
 | --------------: | ---------------------------- | -------------: | ---------------------: | -------------------------: |
@@ -229,7 +242,7 @@ I wanted to see how simple and performant of a design Astra could develop from t
 
 {{< figure src=`assets/zoo-seven-layout.svg` alt=`P7b seven-mirror layout with one split pump, two 4 km arms and a 3 km filter` width="526" caption=`Figure 11. In P7b, a single laser feeds both 4 km arms. The signal leaves BS1 without passing through M6, and two mirrors (M7 and M8) form the 3 km filter. The local oscillator (LO) provides the reference beam for the readout.` >}}
 
-Across both quantum noise and combined noise (laser noise, seismic activity, etc.) regimes, the 7 mirror design beats out the 9 mirror design in terms of geometric mean across 30-50,000 Hz:
+Across both quantum noise and combined noise (laser noise, thermal noise, active control/readout noise, etc.) regimes, the 7 mirror design beats out the 9 mirror design in terms of geometric mean across 30-50,000 Hz:
 
 | Detector                             | Quantum noise | Combined noise |
 | ------------------------------------ | ------------: | -------------: |
